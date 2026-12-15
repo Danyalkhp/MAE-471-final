@@ -13,8 +13,8 @@
    PICTURE: the working tools themselves (card deck, quiz, part drawings, calculators) under a cobalt strip
    COLOUR and TYPE: cobalt #1240e0 strip, white and pale #eef2ff zones, black ink; Space Grotesk 600 + Inter
    LAYOUT: sticky tab bar, one column up to 1040px, panels that stack on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#9aa3bb);--line:light-dark(#d5dbea,#252c44);--zone:light-dark(#eef2ff,#121831);--cobalt:light-dark(#1240e0,#5b7cff);--strip:#1240e0;--good:light-dark(#0b7a3b,#4fd18b);--bad:light-dark(#b42318,#ff7b72);--card:light-dark(#ffffff,#0f1427)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#9aa3bb);--line:light-dark(#d5dbea,#252c44);--zone:light-dark(#eef2ff,#121831);--cobalt:light-dark(#1240e0,#5b7cff);--strip:#1240e0;--good:light-dark(#0b7a3b,#4fd18b);--bad:light-dark(#b42318,#ff7b72);--card:light-dark(#ffffff,#0f1427)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
@@ -57,6 +57,7 @@ main{padding:28px 0 64px}
     <a href="#cards" data-v="cards">Flashcards</a>
     <a href="#quiz" data-v="quiz">Quiz</a>
     <a href="#parts" data-v="parts">Name the part</a>
+    <a href="#lab" data-v="lab">Dimensioning lab</a>
     <a href="#calc" data-v="calc">Calculators</a>
   </div>
 </nav>
@@ -93,6 +94,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Black box / overall function:</b> what goes in and out of the product as flows of <b>energy, material and signal</b>, without saying how.</li>
     <li><b>Function structure:</b> the black box broken into connected <b>subfunctions</b> along those flows. Coffee maker: water is stored, transported, a set amount separated, mixed/brewed, stored; beans are stored, a set amount separated, ground, transported; heat is added; signals control and monitor each step.</li>
     <li><b>Classification scheme (morphological matrix):</b> subfunctions on one axis, solution principles for each on the other (both orientations are used in practice). Classify solutions by type of energy, physical effect, working geometry, motion and material. Pick one solution per subfunction to form a combination of principles: S11 + S22 + … + Sn2.</li>
+    <li><b>Why use them:</b> the function structure states <i>what</i> must happen without fixing a solution; the classification scheme then lists <i>how</i> each subfunction could be done, so many concepts can be built and compared systematically instead of jumping to the first idea.</li>
     <li><b>Conceptual design flow:</b> function structure → classification scheme → concepts → evaluation → embodiment design.</li>
   </ul>
 
@@ -246,6 +248,41 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div class="eq">Axial: σ = 4F / (πd²)  ·  Bending: σ = My/I = 32M / (πd³)  ·  Torsion: τ = 16T / (πd³)</div>
   <p><b>Guidelines:</b> keep shafts short and minimise cantilevers; hollow shafts have a better stiffness-to-mass ratio but cost more; shape the shaft to reduce stress concentrations; gears give radial, tangential and axial loads; respect bearing deflection limits or the shaft binds; gear separation under 0.13 mm and slope change under 0.03°; keep the natural frequency high and avoid the critical speed.</p>
 
+  <h3>Principal means of power transmission</h3>
+  <div class="tbl"><table>
+    <tr><th>Means</th><th>Elements</th></tr>
+    <tr><td>Pneumatic</td><td>Compressed air: cylinders, air motors</td></tr>
+    <tr><td>Hydraulic</td><td>Pressurised liquid: cylinders, pumps, hydraulic motors</td></tr>
+    <tr><td>Mechanical, constant speed</td><td>Power screw, chain, belt, gear, friction wheel, coupling. These work by friction (belt, friction wheel), interlocking (gear, chain) or contact.</td></tr>
+    <tr><td>Mechanical, variable speed</td><td>Linkages, cams, differential gearing, indexing and ratchet, noncircular gears, variable pitch</td></tr>
+    <tr><td>Electrical</td><td>Electric motor and cables</td></tr>
+  </table></div>
+  <h3>Other machine elements: their function in one line</h3>
+  <div class="tbl"><table>
+    <tr><th>Element</th><th>Function</th></tr>
+    <tr><td>Gears (spur, helical, bevel, worm)</td><td>Transmit torque by interlocking teeth; change speed, torque or direction. Spur gears join parallel shafts; bevel gears join intersecting shafts; a worm gives a large reduction</td></tr>
+    <tr><td>Belts (flat, V-belt, timing)</td><td>Transmit power over a distance by friction (a timing belt by teeth); quiet, damps shock, can slip</td></tr>
+    <tr><td>Chains</td><td>Transmit power over a distance by interlocking with sprockets; no slip; carry large loads</td></tr>
+    <tr><td>Ropes and pulleys</td><td>Carry tension and amplify force (block and tackle)</td></tr>
+    <tr><td>Couplings</td><td>Join two shafts permanently to transmit torque; flexible types absorb slight misalignment and vibration</td></tr>
+    <tr><td>Clutches</td><td>Connect and disconnect two shafts during operation</td></tr>
+    <tr><td>Brakes</td><td>Slow or stop motion, turning kinetic energy into heat</td></tr>
+    <tr><td>Springs</td><td>Store and release energy; control force; damp and isolate vibration; return parts to a neutral position</td></tr>
+    <tr><td>Bolts, screws, nuts, threads</td><td>Detachable fastening (preloaded joints); a power screw turns rotation into linear motion</td></tr>
+    <tr><td>Pins (cylindrical/dowel, taper, spring/slotted, cotter)</td><td>Locate parts and stop relative motion; a cotter pin secures a nut</td></tr>
+    <tr><td>Keys (parallel/feather, Woodruff, taper/gib-head)</td><td>Transmit torque between shaft and hub (form connection)</td></tr>
+    <tr><td>Bearing housing, end cover (bearing cap), spacer ring</td><td>Hold and close the bearing; a spacer keeps the distance between parts on the shaft</td></tr>
+    <tr><td>Oil deflector, seal ring</td><td>Keep lubricant in and dirt out</td></tr>
+  </table></div>
+  <h3>Numbered assembly drawings to know (name the parts from the picture)</h3>
+  <p>These three drawings are the most likely "name the element" questions. Study them on the lecture slides together with these lists.</p>
+  <div class="tbl"><table>
+    <tr><th>Switchgear / change-over gear (slide 418)</th><th>Bearing of a V-belt pulley (slide 495)</th><th>Bearings in a gear assembly (slide 494)</th></tr>
+    <tr><td>1 Shaft: transmits torque M<sub>T</sub> and axial force F<br>2 Roller bearing: supports the shaft with low friction<br>3 Bearing housing/support<br>4 End cover / bearing cap: closes the housing, retains the bearing<br>5 Crown / lock nut: secures the bearing axially<br>6 Locking/tab washer: stops the nut loosening<br>7 Seal ring (oil or felt)<br>8 Key: torque from the shaft to the coupling hub<br>9 Coupling hub (left)<br>10 Coupling hub (right)</td>
+    <td>1 Pulley<br>2 Tab washer<br>3 Lock nut<br>4 Shaft<br>5 Housing cover<br>6 Seal ring<br>7 Screw<br>8 Housing<br>9 + 11 Bearings<br>10 Spacer ring<br>12 Spacer ring with oil deflector<br>13 Locking key<br>14 Snap ring Ø30</td>
+    <td>1 Roller bearing<br>2 Ball bearing<br>3 Housing<br>4 Shaft<br>5 Shaft abutment shoulder<br>6 Bearing inner diameter<br>7 Locking plate<br>8 Seal ring<br>9 Spacer ring<br>10 Bearing outer diameter<br>11 Housing bore diameter<br>12 Housing cover<br>13 Snap ring</td></tr>
+  </table></div>
+
   <h2 id="n7b">Ch 7 · Bearings</h2>
   <p><b>Functions:</b> support and guide moving parts, carry radial, axial (thrust) or combined loads, reduce friction and wear, and position parts accurately. Two kinds of friction: sliding and rolling.</p>
   <h3>Sliding bearings (bushings)</h3>
@@ -284,6 +321,20 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <tr><td>Needle</td><td>Highest radial for its space</td><td>Rollers with length/diameter &gt; 4; no thrust</td></tr>
     <tr><td>Tapered roller</td><td>High radial + high axial</td><td>Used in pairs; mounting can be adjusted</td></tr>
   </table></div>
+  <h3>Bearing characteristics (capacity comparison)</h3>
+  <div class="tbl"><table>
+    <tr><th>Type</th><th>Radial</th><th>Thrust</th><th>Speed limit</th></tr>
+    <tr><td>Deep-groove ball</td><td>Moderate</td><td>Moderate, both directions</td><td>High</td></tr>
+    <tr><td>Maximum-capacity (filling notch) ball</td><td>Moderate+</td><td>Moderate, one direction</td><td>High</td></tr>
+    <tr><td>Angular contact ball</td><td>Moderate</td><td>Moderate+, one direction</td><td>High−</td></tr>
+    <tr><td>Cylindrical roller</td><td>High</td><td>None</td><td>Moderate+</td></tr>
+    <tr><td>Spherical roller</td><td>High</td><td>Moderate, both directions</td><td>Moderate</td></tr>
+    <tr><td>Needle roller</td><td>Moderate to high</td><td>None</td><td>Moderate to very high</td></tr>
+    <tr><td>Single-row tapered</td><td>High−</td><td>Moderate+, one direction</td><td>Moderate</td></tr>
+    <tr><td>Double-row / four-row tapered</td><td>High / High+</td><td>Moderate / High, both directions</td><td>Moderate</td></tr>
+    <tr><td>Ball thrust</td><td>None</td><td>High, one direction</td><td>Moderate−</td></tr>
+    <tr><td>Roller thrust / tapered roller thrust</td><td>None / locational only</td><td>High+, one direction</td><td>Low</td></tr>
+  </table></div>
   <h3>Arrangement and mounting</h3>
   <ul>
     <li><b>Locating bearing:</b> takes radial and axial loads and fixes the shaft axially. <b>Non-locating bearing:</b> radial only, and lets the shaft slide for thermal expansion and tolerances. Use one locating plus one or more non-locating (tapered pairs can be adjusted instead).</li>
@@ -299,6 +350,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </ul>
 
   <h2 id="n8">Ch 8 · Dimensioning: stepped shaft and pulley mount</h2>
+  <p><a href="#lab" style="color:var(--cobalt);font-weight:600">Watch it step by step in the Dimensioning lab →</a></p>
   <h3>Stepped shaft (worked example)</h3>
   <p>The critical sections are the largest one (it carries the largest bending and torsion) and the smallest one (it governs stress concentration and overall safety). The example carries T = 2756 N·m and M<sub>b,max</sub> = 2514 N·m.</p>
   <div class="eq">τ = 16T / (πd³)   ⇒   d<sub>min</sub> = (16T / (π·τ<sub>allow</sub>))<sup>1/3</sup></div>
@@ -407,6 +459,51 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   </div>
 </section>
 
+
+<!-- ================= DIMENSIONING LAB ================= -->
+<style>
+.lab{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px;margin:0 0 26px}
+.lab h3{font-size:22px;margin:0 0 4px}
+.lab .stage{position:relative;width:100%;overflow:hidden}
+.lab svg{display:block;width:100%;height:auto}
+.lab svg *{vector-effect:non-scaling-stroke}
+.lab text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}
+.lab text.lbl{font-weight:600}
+.lab text.mut{fill:var(--mute)}
+.lab .seg{fill:var(--zone);stroke:var(--ink);stroke-width:1.6}
+.lab .s{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lab .dim{fill:none;stroke:var(--mute);stroke-width:1}
+.lab .band{fill:color-mix(in srgb,var(--cobalt) 16%,transparent);stroke:var(--cobalt);stroke-width:1;stroke-dasharray:5 4}
+.lab .ghost{fill:none;stroke:var(--cobalt);stroke-width:1.4;stroke-dasharray:7 5}
+.lab .fillc{fill:color-mix(in srgb,var(--cobalt) 28%,var(--card));stroke:var(--ink);stroke-width:1.4}
+.lab .hatchc{fill:url(#hatch2);stroke:var(--ink);stroke-width:1.4}
+.lab .arrow{fill:none;stroke:var(--ink);stroke-width:2;marker-end:url(#arr)}
+.lab .arrowc{fill:none;stroke:var(--cobalt);stroke-width:2;marker-end:url(#arrc)}
+.lab [data-s]{opacity:0;transition:opacity .45s ease}
+.lab [data-s].on{opacity:1}
+.lab .grow{transform:scaleX(0);transform-box:fill-box;transform-origin:left center;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.lab .grow.on{transform:scaleX(1)}
+.lab .growy{transform:scaleY(0);transform-box:fill-box;transform-origin:center bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.lab .growy.on{transform:scaleY(1)}
+.lab .slide{transform:translateY(-26px);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.lab .slide.on{transform:none}
+.lab .cur .seg,.lab .cur .s,.lab .cur.s{stroke:var(--cobalt)}
+.lab .cur text,.lab text.cur{fill:var(--cobalt)}
+.lab .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.lab .dots{display:flex;gap:6px;margin-left:auto}
+.lab .dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:12px;cursor:pointer;padding:0}
+.lab .dots button[aria-current=step]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.lab .cap{margin-top:12px;background:var(--zone);border-left:3px solid var(--cobalt);border-radius:0 8px 8px 0;padding:12px 14px;min-height:76px}
+.lab .cap b{font-family:"Space Grotesk",Inter,sans-serif}
+@media(max-width:700px){.lab .dots{margin-left:0}.lab .stage{overflow-x:auto}.lab svg{min-width:760px}.lab .stage::after{content:"Swipe sideways to see the whole drawing";display:block;font-size:13px;color:var(--mute);padding-top:4px}}
+</style>
+<section id="v-lab" class="view" aria-label="Dimensioning lab">
+  <h2 style="font-size:32px">Dimensioning lab</h2>
+  <p class="lead">Each animation walks one dimensioning procedure from the lectures. Press Play, or step with Next and Back, and read the rule under the drawing. These are the slide example's numbers; the drawings are not to exact scale.</p>
+  <div class="lab" id="labFbd"><h3>1 · Find the critical section</h3><p class="small">Free-body diagram → bending moment → torque → critical cross-section.</p><div class="stage"></div></div>
+  <div class="lab" id="labShaft"><h3>2 · Build the stepped shaft</h3><p class="small">From the minimum torsion diameter to every standard step: motor mount, seal, bearing, collar, gear.</p><div class="stage"></div></div>
+  <div class="lab" id="labPulley"><h3>3 · Pulley mount: hub and screw holes</h3><p class="small">Hub length and diameter from the axle diameter, then hole positions, spacing and thread depth.</p><div class="stage"></div></div>
+</section>
 <!-- ================= CALCULATORS ================= -->
 <style>
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
@@ -551,6 +648,17 @@ const CARDS = [
 [7,"Dominant bearing failure mode?","Surface fatigue: cyclic subsurface Hertzian shear starts cracks, then spalling and pits, first on the raceways (noise, vibration, heat)."],
 [7,"The 8 bearing failure modes?","Surface fatigue, wear, corrosion, overheating, misalignment, seizure, creep, electrical erosion."],
 [7,"Bearing selection factors?","Space, load type and size, misalignment, precision, speed, quiet running, stiffness, axial displacement, ease of mounting, integral seals."],
+[7,"Principal means of power transmission?","Pneumatic, hydraulic, mechanical and electrical. Mechanical constant-speed: power screw, chain, belt, gear, friction wheel, coupling. Variable-speed: linkages, cams, differential gearing, indexing/ratchet, noncircular gears, variable pitch."],
+[7,"Coupling vs clutch?","A coupling joins two shafts permanently (flexible types absorb slight misalignment and vibration). A clutch connects and disconnects them during operation."],
+[7,"Belt vs chain drive?","Belt: friction, quiet, damps shock, can slip (timing belts use teeth). Chain: interlocks with sprockets, no slip, high load."],
+[7,"Spring functions?","Store and release energy, control force, damp or isolate vibration, return a part to a neutral position."],
+[7,"Switchgear example (slide 418): parts 1–10?","1 Shaft · 2 Roller bearing · 3 Bearing housing · 4 End cover/bearing cap · 5 Crown/lock nut · 6 Tab washer · 7 Seal ring · 8 Key · 9 & 10 Coupling hubs"],
+[7,"V-belt pulley bearing (slide 495): parts 1–14?","1 Pulley · 2 Tab washer · 3 Lock nut · 4 Shaft · 5 Housing cover · 6 Seal ring · 7 Screw · 8 Housing · 9+11 Bearings · 10 Spacer ring · 12 Spacer ring with oil deflector · 13 Locking key · 14 Snap ring Ø30"],
+[7,"Gear assembly (slide 494): parts 1–13?","1 Roller bearing · 2 Ball bearing · 3 Housing · 4 Shaft · 5 Shaft abutment shoulder · 6 Bearing inner Ø · 7 Locking plate · 8 Seal ring · 9 Spacer ring · 10 Bearing outer Ø · 11 Housing bore Ø · 12 Housing cover · 13 Snap ring"],
+[7,"Spacer ring: function?","Keeps a set axial distance between two parts on a shaft (e.g. between two bearings); one with an oil deflector also throws oil away from the seal."],
+[7,"End cover (bearing cap): function?","Closes the bearing housing and retains the bearing's outer ring axially; often holds the seal."],
+[7,"Which bearing has high radial capacity but NO thrust capacity?","Cylindrical roller (also needle roller)."],
+[5,"Why use a function structure and a classification scheme?","The function structure says what must happen without fixing a solution; the classification scheme lists how each subfunction could be done, so many concepts can be built and compared systematically."],
 [8,"Critical diameters in a stepped shaft?","The largest section (carries the largest bending and torsional moments) and the smallest (governs stress concentration and overall safety)."],
 [8,"Minimum shaft diameter from torsion?","d = (16T / (π·τ_allow))^(1/3)"],
 [8,"Shaft-seal step rule?","1.15 < D/d < 1.5. With d₁ = 67 → 77–100.5 mm → standard seal 80 mm."],
@@ -617,6 +725,13 @@ const QUIZ = [
 [7,"Dominant rolling-bearing failure mode?",["Corrosion","Surface fatigue (spalling)","Creep","Electrical erosion"],1,"Cyclic subsurface Hertzian shear causes cracks, spalls and pits."],
 [7,"Stray currents through a bearing cause…",["Creep","Seizure","Electrical erosion","Wear"],2,"Pitting and roughness from current passing through the contacts."],
 [7,"A tab washer next to a lock nut…",["Seals oil","Stops the nut from loosening","Transmits torque","Sets preload alone"],1,"Its tab bends into a slot of the crown nut."],
+[7,"Which is a VARIABLE-speed mechanical transmission element?",["Belt","Cam","Coupling","Chain"],1,"Variable speed: linkages, cams, differential gearing, indexing/ratchet, noncircular gears, variable pitch. Belts, chains and couplings are constant speed."],
+[7,"An element that connects and disconnects two shafts during operation is a…",["Coupling","Clutch","Key","Spline"],1,"A coupling joins shafts permanently; a clutch can engage and disengage."],
+[7,"In the switchgear example, what transmits torque between the shaft and the coupling hub?",["Seal ring","Key","Tab washer","End cover"],1,"Part 8, the key."],
+[7,"What does the end cover (bearing cap) do?",["Transmits torque","Closes the housing and retains the bearing","Lubricates the balls","Locates the gear"],1,"It closes the bearing housing and holds the bearing axially."],
+[7,"A spacer ring with an oil deflector (V-belt pulley exercise) is used to…",["Transmit torque","Keep the bearing distance and throw oil away from the seal","Preload the belt","Lock the nut"],1,"Spacer + deflector: sets axial spacing and protects the seal from oil."],
+[7,"Which bearing carries high radial load but NO thrust?",["Deep-groove ball","Cylindrical roller","Tapered roller","Spherical roller"],1,"Cylindrical and needle rollers take no thrust; spherical and tapered rollers do."],
+[7,"Which bearing takes pure axial load only?",["Thrust ball","Needle roller","Deep-groove ball","Self-aligning ball"],0,"Thrust ball bearings have no radial capacity."],
 [8,"Minimum diameter from torsion: d = ?",["(32T/πτ)^(1/3)","(16T/πτ)^(1/3)","(4T/πτ)^(1/2)","16T/(πτ)"],1,"From τ = 16T/(πd³)."],
 [8,"The shaft-seal diameter step must satisfy…",["1.05 < D/d < 1.1","1.15 < D/d < 1.5","2.0 < D/d < 2.2","D/d > 3"],1,"With d = 67: 77–100.5 mm → standard 80 mm."],
 [8,"Minimum step for the bearing and gear seats in the example?",["1 mm","5 mm","10 mm","20 mm"],1,"80 → 85 (bearing) → 90 (gear); steps of about 10 mm to the 105 mm collar."],
@@ -646,6 +761,10 @@ const PARTS = [
  {a:"Shaft collar with set screw", d:"A ring clamped to the shaft by a set screw. Gives axial location (e.g. holds a bearing's inner ring); for low loads.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="f1" d="M40 110h320v80h-320z"/><path class="hatch" d="M160 70h80v40h-80zM160 190h80v40h-80z"/><path class="f2" d="M190 40h20v70h-20z"/><path class="s" d="M190 50h20M190 60h20"/>`)},
  {a:"Lock (crown) nut and tab washer", d:"The slotted nut secures a bearing axially on the shaft; a tab of the washer is bent into a slot so the nut can't loosen.", draw:()=>svg(`<circle class="f1" cx="200" cy="150" r="110"/>${[0,1,2,3,4,5].map(i=>`<rect x="190" y="38" width="20" height="20" transform="rotate(${i*60} 200 150)" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>`).join('')}<circle class="s" cx="200" cy="150" r="60" style="fill:var(--card)"/><path class="f2" d="M191 90V44h18v46z"/>`)},
  {a:"Radial shaft seal (lip seal)", d:"A rubber lip held against the shaft by a garter spring, in a metal case pressed into the housing. Keeps lubricant in and dirt out.", draw:()=>svg(`<path class="f1" d="M40 230h320v30h-320z"/><path class="hatch" d="M120 60h160v30h-160z"/><path class="f2" d="M130 90h140v30l-30 30-20 50h-40l-20-50-30-30z"/><path class="s" d="M180 200l20 30 20-30"/><circle class="f1" cx="200" cy="168" r="12"/>`)},
+ {a:"Cylindrical roller bearing", d:"Straight cylindrical rollers between flat raceways (line contact). High radial load, no thrust, slower speed rating than ball bearings.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="hatch" d="M120 40h160v30h-160z"/><path class="f2" d="M150 70h100v34h-100z"/><path class="hatch" d="M120 104h160v24h-160z"/><path class="hatch" d="M120 260h160v-30h-160z"/><path class="f2" d="M150 230h100v-34h-100z"/><path class="hatch" d="M120 196h160v-24h-160z"/><path class="s" d="M134 70v-14M266 70v-14M134 230v14M266 230v14"/>`)},
+ {a:"Angular contact ball bearing", d:"Raceway shoulders are high on one side only, so the contact line is angled: carries radial load plus thrust in ONE direction, so it is normally used in pairs.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="hatch" d="M130 40h140v30h-100v12h-40z"/><path class="hatch" d="M130 104h140v20h-140z"/><path class="hatch" d="M230 94h40v10h-40z"/>${balls(200,87,18)}<path class="cl" d="M160 52L242 124"/><path class="hatch" d="M130 260h140v-30h-100v-12h-40z"/><path class="hatch" d="M130 196h140v-20h-140z"/><path class="hatch" d="M230 206h40v-10h-40z"/>${balls(200,213,18)}<path class="cl" d="M160 248L242 176"/>`)},
+ {a:"Cross pin through hub and shaft", d:"A cylindrical or taper pin through the hub and shaft. Locates the hub and transmits small torques (form connection); the hole is a stress concentration.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="f1" d="M40 110h320v80h-320z"/><path class="hatch" d="M150 60h100v50h-100zM150 190h100v50h-100z"/><path class="f2" d="M190 46h20v208h-20z"/>`)},
+ {a:"Rigid flange coupling", d:"Two hubs keyed to the shaft ends and bolted together at their flanges. Joins two shafts permanently to transmit torque.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="f1" d="M30 125h170v50h-170zM200 125h170v50h-170z"/><path class="hatch" d="M130 60h66v65h-36v-25h-30zM204 60h66v40h-30v25h-36z"/><path class="hatch" d="M130 240h66v-65h-36v25h-30zM204 240h66v-40h-30v-25h-36z"/><path class="f2" d="M176 72h48v14h-48zM176 214h48v14h-48z"/><path class="s" d="M200 50v200"/>`)},
  {a:"Spur gear on a keyed shaft", d:"A toothed wheel that transmits torque and changes speed or direction between parallel shafts; held to the shaft by a key.", draw:()=>svg(`<path class="f1" d="${(()=>{let p='';const n=16;for(let i=0;i<n;i++){const a0=i*2*Math.PI/n,a1=a0+Math.PI/n*0.35,a2=a0+Math.PI/n*0.9,a3=a0+Math.PI/n*1.25;const P=(r,a)=>(200+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1);p+=(i?'L':'M')+P(105,a0)+'L'+P(125,a1)+'L'+P(125,a2)+'L'+P(105,a3);}return p+'Z';})()}"/><circle class="hatch" cx="200" cy="150" r="40"/><path class="f2" d="M192 104h16v14h-16z"/>`)}
 ];
 
@@ -663,7 +782,7 @@ function filterBar(el, onChange) {
 }
 
 /* ---------- routing ---------- */
-const views = ["notes", "cards", "quiz", "parts", "calc"];
+const views = ["notes", "cards", "quiz", "parts", "lab", "calc"];
 function route() {
   const h = location.hash.slice(1);
   const v = views.includes(h) ? h : (document.getElementById(h) && document.getElementById(h).closest("#v-notes") ? "notes" : "notes");
@@ -763,6 +882,126 @@ function drawPart() {
 }
 $("#pnext").addEventListener("click", () => { pi++; if (pi % PARTS.length === 0) pOrder = shuffle(pOrder); drawPart(); });
 drawPart();
+
+
+/* ---------- dimensioning lab ---------- */
+const DEFS2 = '<defs><pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--zone)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--mute)" stroke-width="1.3"/></pattern><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="arrc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--cobalt)"/></marker><marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M2 8L8 2" stroke="var(--mute)" stroke-width="1.4"/></marker></defs>';
+const T = (x, y, t, cls = "", anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+const dimH = (x1, x2, y, t, ty = -6) => `<path class="dim" d="M${x1} ${y}H${x2}" marker-start="url(#tick)" marker-end="url(#tick)"/>${T((x1 + x2) / 2, y + ty, t, "mut")}`;
+const dimV = (x, y1, y2, t, tx = 8) => `<path class="dim" d="M${x} ${y1}V${y2}" marker-start="url(#tick)" marker-end="url(#tick)"/>${T(x + tx, (y1 + y2) / 2 + 4, t, "mut", tx > 0 ? "start" : "end")}`;
+function stepper(root, vb, body, caps) {
+  const stage = root.querySelector(".stage");
+  stage.innerHTML = `<svg viewBox="${vb}" role="img" aria-label="${esc(root.querySelector("h3").textContent)} animation">${DEFS2}${body}</svg>`;
+  const ctl = document.createElement("div"); ctl.className = "ctl";
+  ctl.innerHTML = `<button class="btn ghost" data-a="prev">← Back</button><button class="btn" data-a="play">▶ Play</button><button class="btn ghost" data-a="next">Next →</button><div class="dots">${caps.map((c, i) => `<button data-i="${i}" aria-label="Step ${i + 1}">${i + 1}</button>`).join("")}</div>`;
+  const cap = document.createElement("div"); cap.className = "cap"; cap.setAttribute("aria-live", "polite");
+  root.append(ctl, cap);
+  const els = [...stage.querySelectorAll("[data-s]")];
+  let k = 0, timer = null;
+  const show = (n) => {
+    k = Math.max(0, Math.min(caps.length - 1, n));
+    els.forEach((e) => { const s = +e.dataset.s; e.classList.toggle("on", s <= k); e.classList.toggle("cur", s === k); });
+    ctl.querySelectorAll(".dots button").forEach((b, i) => { if (i === k) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    cap.innerHTML = `<b>Step ${k + 1} of ${caps.length}.</b> ${caps[k]}`;
+  };
+  const stop = () => { clearInterval(timer); timer = null; ctl.querySelector('[data-a="play"]').textContent = "▶ Play"; };
+  const play = () => {
+    if (timer) return stop();
+    if (k >= caps.length - 1) show(0);
+    ctl.querySelector('[data-a="play"]').textContent = "❚❚ Pause";
+    timer = setInterval(() => { if (k >= caps.length - 1) return stop(); show(k + 1); }, 2600);
+  };
+  ctl.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.i) { stop(); show(+b.dataset.i); }
+    else if (b.dataset.a === "next") { stop(); show(k + 1); }
+    else if (b.dataset.a === "prev") { stop(); show(k - 1); }
+    else play();
+  });
+  show(0);
+}
+
+/* 1 · free-body, moment and torque diagrams */
+{
+  const A = 200, B = 700, M = 450, by = 110, L = 130, R = 780;
+  const body =
+    `<g data-s="0">${T(52, by + 4, "Shaft", "lbl", "start")}<rect class="seg" x="${L}" y="${by - 9}" width="${R - L}" height="18" rx="3"/>` +
+    `<path class="s" d="M${A} ${by + 9}l-14 22h28z M${B} ${by + 9}l-14 22h28z"/>${T(A, by + 50, "A")}${T(B, by + 50, "B")}` +
+    `<path class="arrow" d="M${M} ${by - 70}V${by - 12}"/>${T(M + 10, by - 52, "F<tspan baseline-shift='sub' font-size='10'>R</tspan>", "lbl", "start")}` +
+    `<path class="s" d="M${L + 14} ${by - 22}a16 16 0 1 0 0 44" marker-end="url(#arr)"/>${T(L - 4, by - 30, "M<tspan baseline-shift='sub' font-size='10'>T</tspan> in", "lbl", "end")}` +
+    `<path class="s" d="M${M - 26} ${by + 26}a16 16 0 1 1 0-44" marker-end="url(#arr)"/>${T(M - 40, by + 44, "M<tspan baseline-shift='sub' font-size='10'>T</tspan> out (gear)", "lbl", "end")}` +
+    `${dimH(A, M, by + 74, "l/2")}${dimH(M, B, by + 74, "l/2")}</g>` +
+    `<g data-s="1"><path class="arrowc" d="M${A} ${by + 120}V${by + 36}"/><path class="arrowc" d="M${B} ${by + 120}V${by + 36}"/>${T(A + 10, by + 112, "F<tspan baseline-shift='sub' font-size='10'>A</tspan> = F<tspan baseline-shift='sub' font-size='10'>R</tspan>/2", "lbl", "start")}${T(B + 10, by + 112, "F<tspan baseline-shift='sub' font-size='10'>B</tspan> = F<tspan baseline-shift='sub' font-size='10'>R</tspan>/2", "lbl", "start")}</g>` +
+    `<g data-s="2">${T(52, 296, "M<tspan baseline-shift='sub' font-size='10'>b</tspan>", "lbl", "start")}<path class="dim" d="M${L} 300H${R}"/><path class="growy fillc" data-s="2" d="M${A} 300L${M} 236L${B} 300Z"/>${T(M, 226, "M<tspan baseline-shift='sub' font-size='10'>b,max</tspan> = F<tspan baseline-shift='sub' font-size='10'>R</tspan>·l/4 = 2514 N·m", "lbl")}</g>` +
+    `<g data-s="3">${T(52, 372, "T", "lbl", "start")}<path class="dim" d="M${L} 380H${R}"/><rect class="grow fillc" data-s="3" x="${L}" y="344" width="${M - L}" height="36"/>${T((L + M) / 2, 336, "T = 2756 N·m (motor end to gear)", "lbl")}${T((M + R) / 2, 372, "T = 0 past the gear", "mut")}</g>` +
+    `<g data-s="4"><path class="ghost" d="M${M} ${by - 80}V390"/>${T(M + 8, 404, "critical section: largest bending + torque", "lbl cur", "start")}</g>`;
+  stepper($("#labFbd"), "0 0 900 420", body, [
+    "<b>Free-body diagram.</b> Model the shaft as a beam on bearings A and B. The gear force F<sub>R</sub> acts at l/2, and the torque M<sub>T</sub> enters at the motor end and leaves at the gear.",
+    "<b>Reactions.</b> With the load centred, each bearing carries half: F<sub>A</sub> = F<sub>B</sub> = F<sub>R</sub>/2. These radial forces also size the bearings.",
+    "<b>Bending moment diagram.</b> The moment rises linearly from each support to a peak under the load: M<sub>b,max</sub> = F<sub>R</sub>·l/4 = 2514 N·m in the slide example.",
+    "<b>Torque diagram.</b> Torque is constant between where it enters (motor mount) and where it leaves (gear): T = 2756 N·m, and zero beyond the gear.",
+    "<b>Locate the critical cross-section,</b> where the bending and torsion are largest together, then do the stress analysis there: σ = 32M/(πd³), τ = 16T/(πd³). The minimum diameter from torsion is d = (16T/πτ<sub>allow</sub>)<sup>1/3</sup>."
+  ]);
+}
+
+/* 2 · stepped shaft */
+{
+  const X = (mm) => 60 + mm * 1.85, cy = 190, Rr = (d) => (d / 2) * 1.45;
+  const seg = (x0, x1, d, st, lab) => `<g data-s="${st}"><rect class="seg grow" data-s="${st}" x="${X(x0)}" y="${cy - Rr(d)}" width="${X(x1) - X(x0)}" height="${2 * Rr(d)}"/>${T((X(x0) + X(x1)) / 2, 372, lab, "lbl")}<path class="dim" d="M${(X(x0) + X(x1)) / 2} 358V${cy + Rr(d) + 2}" stroke-dasharray="2 3"/></g>`;
+  const ring = (x0, x1, rIn, rOut, cls) => `<rect class="${cls}" x="${X(x0)}" y="${cy - rOut}" width="${X(x1) - X(x0)}" height="${rOut - rIn}"/><rect class="${cls}" x="${X(x0)}" y="${cy + rIn}" width="${X(x1) - X(x0)}" height="${rOut - rIn}"/>`;
+  const brg = (x0, x1, d, st) => { const ri = Rr(d), ro = ri + 30, rm = (ri + ro) / 2, xm = (X(x0) + X(x1)) / 2; return `<g class="slide" data-s="${st}">${ring(x0, x1, ri, ro, "hatchc")}<circle class="fillc" cx="${xm}" cy="${cy - rm}" r="10"/><circle class="fillc" cx="${xm}" cy="${cy + rm}" r="10"/></g>`; };
+  const body =
+    `<path class="dim" d="M30 ${cy}H900" stroke-dasharray="12 4 2 4"/>` +
+    `<g data-s="0"><rect class="ghost" x="${X(0)}" y="${cy - Rr(44)}" width="${X(420) - X(0)}" height="${2 * Rr(44)}"/>${T(X(300), cy - Rr(44) - 8, "dₘᵢₙ ≈ 44 mm (from torsion)", "lbl cur")}</g>` +
+    seg(0, 135, 67, 1, "Ø67 k6") + `<g data-s="1"><rect class="s" x="${X(20)}" y="${cy - 6}" width="${X(110) - X(20)}" height="12" rx="6"/>${T(X(67), cy - Rr(67) - 10, "keyway", "mut")}</g>` +
+    `<g data-s="2"><rect class="band" x="${X(135)}" y="${cy - Rr(100.5)}" width="${X(160) - X(135)}" height="${Rr(100.5) - Rr(77)}"/><rect class="band" x="${X(135)}" y="${cy + Rr(77)}" width="${X(160) - X(135)}" height="${Rr(100.5) - Rr(77)}"/>${T(X(147), cy - Rr(100.5) - 30, "77–100.5", "lbl")}</g>` +
+    seg(135, 160, 80, 2, "Ø80 h11") + `<g class="slide" data-s="2">${ring(136, 159, Rr(80), Rr(80) + 16, "fillc")}${T(X(147), cy - Rr(80) - 22, "seal", "mut")}</g>` +
+    seg(160, 235, 85, 3, "Ø85 m6") + brg(205, 233, 85, 3) +
+    seg(235, 255, 105, 4, "Ø105") + 
+    seg(255, 340, 90, 5, "Ø90 s6") + `<g class="slide" data-s="5"><rect class="fillc" x="${X(262)}" y="${cy - 150}" width="${X(333) - X(262)}" height="${150 - Rr(90)}"/><rect class="fillc" x="${X(262)}" y="${cy + Rr(90)}" width="${X(333) - X(262)}" height="${150 - Rr(90)}"/>${Array.from({ length: 6 }, (_, i) => `<path class="s" d="M${X(262) + 4 + i * ((X(333) - X(262) - 8) / 5)} ${cy - 150}v12M${X(262) + 4 + i * ((X(333) - X(262) - 8) / 5)} ${cy + 150}v-12"/>`).join("")}${T(X(297), cy - 158, "spur gear", "mut")}</g>` +
+    seg(340, 420, 85, 6, "Ø85 m6") + brg(388, 416, 85, 6) +
+    `<g data-s="7"><circle class="ghost" cx="${X(160)}" cy="${cy - Rr(85)}" r="9"/><circle class="ghost" cx="${X(235)}" cy="${cy - Rr(105)}" r="9"/><circle class="ghost" cx="${X(340)}" cy="${cy - Rr(105)}" r="9"/>` +
+    `${dimH(X(0), X(135), 400, "135")}${dimH(X(0), X(160), 422, "160")}${dimH(X(0), X(235), 444, "235")}${dimH(X(255), X(420), 400, "165")}${dimH(X(0), X(420), 466, "420")}</g>`;
+  stepper($("#labShaft"), "0 0 900 480", body, [
+    "<b>Minimum diameter from torsion:</b> d = (16T / πτ<sub>allow</sub>)<sup>1/3</sup>. The slide gets ≈ 44 mm with T = 2756 N·m. (Plugging in 40 MPa actually gives ≈ 70.5 mm; 44 mm matches τ ≈ 160 MPa.) Every step must be at least this size.",
+    "<b>d₁ = 67 mm (k6),</b> fixed by the given motor/coupling mount, not by stress. It has a keyway to carry the torque. Being the smallest section, it governs stress concentration.",
+    "<b>Shaft-seal step:</b> 1.15 &lt; D/d &lt; 1.5, so 1.15 × 67 = 77 to 1.5 × 67 = 100.5 mm. Pick a standard seal size inside the band: <b>d₂ = 80 mm (h11)</b>.",
+    "<b>Bearing seat:</b> step at least 5 mm more, then pick a standard bearing bore: <b>d₃ = 85 mm (m6)</b>. The bearing slides on and stops against the next shoulder.",
+    "<b>Collar (largest diameter):</b> steps of about 10 mm or more to make shoulders for the bearing and the gear: <b>d₅ = 105 mm</b>. The largest section carries the largest bending and torsion.",
+    "<b>Gear seat:</b> 5 mm above the bearing seat: <b>d₄ = 90 mm (s6, an interference fit)</b>. The spur gear presses against the collar.",
+    "<b>Second bearing:</b> the same standard bore as the first, <b>85 mm (m6)</b>, mounted from the right end. One bearing locates the shaft; the other is non-locating.",
+    "<b>Finish:</b> relief grooves (DIN 509-E 0.8×0.3) at the circled shoulders to cut stress concentration, then dimension the lengths: 135, 160, 235, 165, total 420 mm."
+  ]);
+}
+
+/* 3 · pulley mount */
+{
+  const s1 = 2.6, cy = 200, hx = 120, d = 40;
+  const r = (mm) => (mm / 2) * s1;
+  const body =
+    `<path class="dim" d="M30 ${cy}H410" stroke-dasharray="12 4 2 4"/>` +
+    `<g data-s="0"><rect class="seg" x="40" y="${cy - r(d)}" width="360" height="${2 * r(d)}"/>${dimV(392, cy - r(d), cy + r(d), "d = 40", -8)}${T(220, 28, "Side section through the hub", "mut")}</g>` +
+    `<g data-s="1"><rect class="band" x="${hx}" y="${cy - r(88) - 14}" width="${(80 - 48) * s1 + 48 * s1}" height="8"/>${T(hx + 40 * s1, cy - r(88) - 22, "L = 1.2d … 2.0d = 48 … 80 mm", "lbl")}</g>` +
+    `<g data-s="1"><rect class="hatchc grow" data-s="1" x="${hx}" y="${cy - r(80)}" width="${50 * s1}" height="${r(80) - r(d)}"/><rect class="hatchc grow" data-s="1" x="${hx}" y="${cy + r(d)}" width="${50 * s1}" height="${r(80) - r(d)}"/>${dimH(hx, hx + 50 * s1, cy + r(88) + 26, "L = 50")}</g>` +
+    `<g data-s="2"><rect class="band" x="${hx + 50 * s1 + 12}" y="${cy - r(88)}" width="10" height="${r(88) - r(80)}"/><rect class="band" x="${hx + 50 * s1 + 12}" y="${cy + r(80)}" width="10" height="${r(88) - r(80)}"/>${dimV(hx - 26, cy - r(80), cy + r(80), "D = 80", -8)}${T(hx + 50 * s1 + 30, cy - r(84) + 4, "80 … 88", "lbl", "start")}</g>` +
+    `<g data-s="3">${T(670, 28, "Base plate, top view (screw Ø dₕ = 10 mm)", "mut")}<rect class="seg" x="500" y="96" width="${130 * 2.6}" height="${80 * 2.6}" rx="4"/>` +
+      [15, 65, 115].flatMap((x) => [15, 65].map((y) => `<circle class="fillc" cx="${500 + x * 2.6}" cy="${96 + y * 2.6}" r="${5 * 2.6}"/>`)).join("") +
+      `${dimH(500, 500 + 15 * 2.6, 84, "a = 1.5dₕ = 15", -6)}${dimV(488, 96, 96 + 15 * 2.6, "15", -6)}</g>` +
+    `<g data-s="4">${dimH(500 + 15 * 2.6, 500 + 65 * 2.6, 96 + 80 * 2.6 + 18, "m = 50", 16)}${dimH(500 + 65 * 2.6, 500 + 115 * 2.6, 96 + 80 * 2.6 + 18, "m = 50", 16)}${T(500 + 65 * 2.6, 96 + 80 * 2.6 + 54, "m = (3 … 6)·dₕ = 30 … 60 mm", "lbl")}</g>` +
+    `<g data-s="5"><rect class="hatchc" x="60" y="400" width="300" height="70"/><rect x="${210 - 13}" y="400" width="26" height="${12.5 * 2.6 + 6}" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>` +
+      Array.from({ length: 5 }, (_, i) => `<path class="s" d="M${197} ${404 + i * 7}l-4 3.5l4 3.5M${223} ${404 + i * 7}l4 3.5l-4 3.5"/>`).join("") +
+      `<path class="dim" d="M223 400H380M223 ${400 + 12.5 * 2.6}H380" stroke-dasharray="2 3"/>${dimV(380, 400, 400 + 12.5 * 2.6, "t = 1.25dₕ = 12.5 mm")}${T(60, 390, "Tapped hole section (M10)", "mut", "start")}</g>` +
+    `<g data-s="6"><circle class="ghost" cx="${500 + 15 * 2.6}" cy="${96 + 15 * 2.6}" r="${8 * 2.6}"/><circle class="ghost" cx="${500 + 115 * 2.6}" cy="${96 + 65 * 2.6}" r="${8 * 2.6}"/>${T(670, 96 + 80 * 2.6 + 82, "wrench clearance ≈ e around each head; holes > 1.5e from walls", "lbl cur")}</g>`;
+  stepper($("#labPulley"), "0 0 900 486", body, [
+    "<b>Start from the axle diameter</b> d = 40 mm. The pulley-mount hub (the bearing point) is sized as ratios of d.",
+    "<b>Hub length:</b> L/d = 1.2 … 2.0, so 48 … 80 mm. The slide picks <b>L = 50 mm</b>.",
+    "<b>Hub outer diameter:</b> D/d = 2.0 … 2.2, so 80 … 88 mm. The slide picks <b>D = 80 mm</b>.",
+    "<b>Screw holes, edge distance:</b> the hole centre must be at least a<sub>min</sub> = 1.5·d<sub>h</sub> from a corner or edge. For d<sub>h</sub> = 10 mm that is 15 mm.",
+    "<b>Hole spacing:</b> m = (3 … 6)·d<sub>h</sub>, here 30 … 60 mm. With 50 mm the holes are evenly spaced and inside the rule.",
+    "<b>Usable thread length</b> in a tapped hole: t<sub>min</sub> = 1.25·d<sub>h</sub> = 12.5 mm for M10.",
+    "<b>Wrench access:</b> leave about the wrench size e around each screw head, and keep holes more than 1.5e from walls so a wrench fits. Then design the frame (web and flanges) between hub and base."
+  ]);
+}
 
 /* ---------- calculators ---------- */
 const num = (id) => parseFloat($(id).value);

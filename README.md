@@ -3,9 +3,10 @@
 An unofficial study site for the CSULB MAE 471 final (Chapters 5–8). It covers solution-finding methods, physical effects and connections, concept evaluation, shafts and bearings, and shaft and pulley-mount dimensioning.
 
 - **Notes:** one-page summaries of each chapter, following the final exam study guide.
-- **Flashcards:** 96 cards, filterable by chapter. Progress is saved in your browser.
-- **Quiz:** 63 multiple-choice questions, each answer with an explanation, plus a list of the ones you missed.
-- **Name the part:** 12 drawings of machine elements (bearings, keys, splines, snap rings, seals and more).
+- **Flashcards:** 107 cards, filterable by chapter. Progress is saved in your browser.
+- **Quiz:** 72 multiple-choice questions, each answer with an explanation, plus a list of the ones you missed.
+- **Name the part:** 16 drawings of machine elements (bearings, keys, splines, pins, snap rings, seals, couplings and more), plus the part lists for the three numbered assembly drawings.
+- **Dimensioning lab:** step-by-step animations of the free-body, moment and torque diagrams, building the stepped shaft, and sizing the pulley-mount hub and screw holes.
 - **Calculators:** minimum shaft diameter, stepped-shaft rules, pulley-mount hub and hole rules, block and tackle, and a weighted concept score.
 
 ## Use it
