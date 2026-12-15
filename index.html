@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAE 471 Final Review</title>
+<meta name="claude:search" content="A study site for a mechanical engineering product design final exam covering solution-finding methods, physical effects, concept evaluation, shafts, bearings and shaft dimensioning. Students read compact notes, flip flashcards, take scored multiple-choice quizzes, name machine elements from drawings, and use shaft and pulley-mount sizing calculators. It looks like a clean engineering datasheet with a cobalt title strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm engineering datasheet for exam-day revision, exact and quick to scan
+   IDEA: a bound lab handbook: tabbed sections, ruled tables, flash cards like index cards
+   PICTURE: the working tools themselves (card deck, quiz, part drawings, calculators) under a cobalt strip
+   COLOUR and TYPE: cobalt #1240e0 strip, white and pale #eef2ff zones, black ink; Space Grotesk 600 + Inter
+   LAYOUT: sticky tab bar, one column up to 1040px, panels that stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5163,#9aa3bb);--line:light-dark(#d5dbea,#252c44);--zone:light-dark(#eef2ff,#121831);--cobalt:light-dark(#1240e0,#5b7cff);--strip:#1240e0;--good:light-dark(#0b7a3b,#4fd18b);--bad:light-dark(#b42318,#ff7b72);--card:light-dark(#ffffff,#0f1427)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--strip);color:#fff;padding:22px 0 18px}
+.top h1{font-size:clamp(28px,4.4vw,44px)}
+.top p{margin:6px 0 0;opacity:.88;max-width:62ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:13px 14px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+.tabs a[aria-current=page]{color:var(--cobalt);border-color:var(--cobalt)}
+.tabs a:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px}
+main{padding:28px 0 64px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 20px;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn{border:1px solid var(--cobalt);background:var(--cobalt);color:#fff;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--cobalt)}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>MAE 471 final review</h1>
+    <p>Chapters 5–8: solution finding, physical effects, concept evaluation, machine elements, and shaft and pulley-mount dimensioning. Built from Lectures 7–15 and the final exam study guide.</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#notes" data-v="notes">Notes</a>
+    <a href="#cards" data-v="cards">Flashcards</a>
+    <a href="#quiz" data-v="quiz">Quiz</a>
+    <a href="#parts" data-v="parts">Name the part</a>
+    <a href="#calc" data-v="calc">Calculators</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= NOTES ================= -->
+<style>
+#notes h2{font-size:28px;margin:36px 0 10px;padding-top:6px;border-top:3px solid var(--cobalt)}
+#notes h2:first-of-type{margin-top:8px}
+#notes h3{font-size:19px;margin:22px 0 6px}
+#notes p,#notes li{max-width:72ch}
+#notes ul,#notes ol{padding-left:22px;margin:6px 0 12px}
+#notes li{margin:3px 0}
+.tbl{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--zone);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq{background:var(--zone);border-left:3px solid var(--cobalt);padding:10px 14px;margin:10px 0;font-family:"Space Grotesk",monospace;overflow-x:auto}
+.warn{border:1px solid var(--line);background:var(--zone);border-radius:8px;padding:10px 14px;font-size:15px;margin:10px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.toc a{color:var(--cobalt);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+</style>
+<section id="v-notes" class="view" aria-label="Notes">
+  <div class="toc">
+    <a href="#n5">Ch 5 Conceptual design</a><a href="#n5b">Bionics</a><a href="#n5c">Physical effects</a><a href="#n6">Ch 6 Evaluation</a><a href="#n7">Ch 7 Shafts</a><a href="#n7b">Ch 7 Bearings</a><a href="#n8">Ch 8 Dimensioning</a>
+  </div>
+
+  <h2 id="n5">Ch 5 · Conceptual design tools and solution finding</h2>
+  <h3>The tools</h3>
+  <ul>
+    <li><b>Black box / overall function:</b> what goes in and out of the product as flows of <b>energy, material and signal</b>, without saying how.</li>
+    <li><b>Function structure:</b> the black box broken into connected <b>subfunctions</b> along those flows. Coffee maker: water is stored, transported, a set amount separated, mixed/brewed, stored; beans are stored, a set amount separated, ground, transported; heat is added; signals control and monitor each step.</li>
+    <li><b>Classification scheme (morphological matrix):</b> subfunctions on one axis, solution principles for each on the other (both orientations are used in practice). Classify solutions by type of energy, physical effect, working geometry, motion and material. Pick one solution per subfunction to form a combination of principles: S11 + S22 + … + Sn2.</li>
+    <li><b>Conceptual design flow:</b> function structure → classification scheme → concepts → evaluation → embodiment design.</li>
+  </ul>
+
+  <h3>Four families of solution-finding methods</h3>
+  <p>Which method to use depends on the problem, the available information, the state of the process, and the designers' skills and experience. The methods complement each other.</p>
+  <div class="tbl"><table>
+    <tr><th>Family</th><th>What it is</th><th>Methods</th></tr>
+    <tr><td><b>1 Conventional</b></td><td>Gather what already exists</td><td>(1) Conventional techniques: literature, trade publications, exhibitions and fairs, competitors' catalogues, patents · (2) Analysis of natural systems (bionics) · (3) Analysis of existing technical systems · (4) Measurements and model tests</td></tr>
+    <tr><td><b>2 Intuitive</b></td><td>Ideas come by sudden insight or association, often in groups</td><td>(5) Brainstorming · (6) Method 635 · (7) Gallery method · (8) Delphi · (9) Synectics · (10) Combination of methods</td></tr>
+    <tr><td><b>3 Discursive</b></td><td>Deliberate step-by-step search that can be steered and communicated; intuition only inside single steps</td><td>(11) Systematic study of physical processes · (12) Systematic search with classification schemes · (13) Design catalogues</td></tr>
+    <tr><td><b>4 Combining solutions</b></td><td>Merge partial solutions from different concepts into a better overall design</td><td>Combination of principles</td></tr>
+  </table></div>
+
+  <h3>Conventional methods</h3>
+  <ul>
+    <li><b>(3) Analysis of existing technical systems:</b> generates new or improved variants step by step. Sources are competitors' products and production methods, your own company's older products, and similar products whose subfunctions match part of your function structure (examples: flow control valve, coffee-maker product analysis).</li>
+    <li><b>(4) Measurements and model tests:</b> measurements on existing systems plus model tests backed by similarity analysis (e.g. is a water valve good for oil?).</li>
+  </ul>
+
+  <h3>Intuitive methods</h3>
+  <p><b>Pros:</b> they draw on experience, can give breakthrough ideas outside conventional frameworks, and are fast. <b>Cons:</b> unpredictable and inconsistent (they depend on the person), the right idea can't be forced, new technology may never reach the designer, they are subjective and biased, and they are hard to justify to a team. Balance them with structured methods.</p>
+  <div class="tbl"><table>
+    <tr><th>Method</th><th>Key facts</th></tr>
+    <tr><td><b>Brainstorming</b></td><td>A flood of ideas from association. 5–15 people from different backgrounds, a leader, 30–45 min, no "killer phrases", record everything, experts review and grade later. Use it when no practical principle has been found, when in a deadlock, or when looking for totally new solutions. Side effects: everyone gets new data, and it breaks the routine. Don't expect miracles.</td></tr>
+    <tr><td><b>Method 635</b></td><td>Developed from brainstorming: 6 people each write 3 solutions, pass the sheet to a neighbour, and repeat until each idea has been extended by the 5 others. <b>+</b> systematic development; ideas are traceable to their "inventor" (patents). <b>−</b> less individual creativity; no group stimulation.</td></tr>
+    <tr><td><b>Gallery method</b></td><td>Combines individual and group work; good for embodiment problems because it uses sketches. Steps: 1 introduction, 2 idea generation (15 min), 3 association (hang the sheets like a gallery), 4 idea generation 2, 5 selection. <b>+</b> no long discussions, ideas exchanged by sketches, individual contributions identifiable, easy records. <b>−</b> too many ideas to evaluate, people copy each other, takes time, some dominate.</td></tr>
+    <tr><td><b>Delphi</b></td><td>Experts give written opinions over rounds (named after the Oracle of Delphi). Reserve it for long-term developments and company policy.</td></tr>
+    <tr><td><b>Synectics</b></td><td>Like brainstorming but uses <b>analogies from non-technical or semi-technical fields</b>; at most 7 people, with a leader. Steps: present the problem → reject familiar assumptions using analogies → analyse an analogy → compare it with the problem → develop a new idea. Example: the umbrella analogy (stretch → open) for clearing a blocked tube; the best answer was two balloons with the stone embedded in gel between them.</td></tr>
+    <tr><td><b>Combination</b></td><td>Mix methods, e.g. bring synectic analogies in when brainstorming dries up; summaries, negation and reappraisal restart the flow.</td></tr>
+  </table></div>
+
+  <h3>Discursive methods</h3>
+  <ul>
+    <li><b>(11) Systematic study of physical processes:</b> take the equation y = f(u, v, w) of a known effect and vary one quantity while keeping the others constant. Capillary viscometer: η ~ Δp·r⁴ / (V̇·l) gives 4 variants. Measure Δp (V̇, r, l constant), vary r, vary l, or measure the change in V̇.</li>
+    <li><b>(12) Classification schemes:</b> classify by type of energy and physical effects, working geometry, working motions and basic material properties. Examples: "store energy" by varying the energy type; shaft-hub connections by varying geometry; carpet coating by combining motions.</li>
+    <li><b>(13) Design catalogues</b> should give quick, problem-oriented access to solutions; the most comprehensive range (extendable later); interdisciplinary use; and data for both conventional and computer-aided design.</li>
+  </ul>
+
+  <h2 id="n5b">Bionics: analysis of natural systems</h2>
+  <p>Bionics (also called biomimicry or biomimetics) applies biological methods and systems from nature to engineering design.</p>
+  <div class="tbl"><table>
+    <tr><th>Nature</th><th>Engineering result</th></tr>
+    <tr><td>Kingfisher beak</td><td>Japanese bullet-train nose, cutting the loud boom when leaving tunnels</td></tr>
+    <tr><td>Boxfish</td><td>Mercedes-Benz bionic concept car: Cd 0.06, close to the ideal water drop at 0.04</td></tr>
+    <tr><td>Shark skin (riblets)</td><td>Low-friction foil on Airbus A320/A340, saving up to 2.4 t of fuel</td></tr>
+    <tr><td>Lotus leaf (hydrophobic micro-structure)</td><td>Lotusan self-cleaning exterior coating</td></tr>
+    <tr><td>Burrs on a dog's coat (George de Mestral, 1948)</td><td>Velcro hook-and-loop fastener</td></tr>
+    <tr><td>Humpback whale fin tubercles</td><td>Quieter turbine blades that work better in turbulent winds</td></tr>
+    <tr><td>Morpho butterfly wing layers</td><td>Morphotex structurally coloured fibres with no dyes</td></tr>
+    <tr><td>Manta ray / penguins</td><td>Festo Air Ray floater; Bionic Penguin underwater vehicles</td></tr>
+    <tr><td>Fish fin / lily spiral / fish shape</td><td>Lunocet monofin; Pax lily-inspired water mixer; low-drag shapes such as high-speed trains</td></tr>
+    <tr><td>Bamboo, palm leaf, honeycomb</td><td>Tubular aircraft structures; ribbed aluminium suitcases; lightweight sandwich panels</td></tr>
+    <tr><td>Angle of repose (~42° damp/coarse sand, 30–35° dry)</td><td>The balance of gravity and friction for loose material</td></tr>
+    <tr><td>Tree branch at ~45°</td><td>Branching supports and trusses balancing strength and space</td></tr>
+    <tr><td>Plankton / radiolarian / spider web / leaf veins</td><td>Lightweight domes and church towers; Paris 1900 exhibition entrance; net structures; path networks of settlements</td></tr>
+    <tr><td>Bird flight / vacuum</td><td>Leonardo da Vinci's ornithopter (~1485); Otto von Guericke's Magdeburg hemispheres</td></tr>
+  </table></div>
+
+  <h2 id="n5c">Physical effects, working principles and connections</h2>
+  <p><b>Working principle = physical effect + geometric and material characteristics.</b> The physical effect is independent of any solution; the working principle is how one subfunction gets fulfilled.</p>
+  <div class="tbl"><table>
+    <tr><th>Subfunction</th><th>Physical effect</th><th>Working principle example</th></tr>
+    <tr><td>Transfer torque</td><td>Friction: F<sub>F</sub> = μ·F<sub>N</sub></td><td>Clamped or press-fit shaft-hub joint</td></tr>
+    <tr><td>Amplify muscular force</td><td>Lever: F<sub>A</sub>·a = F<sub>B</sub>·b</td><td>Pliers, crowbar, nutcracker, seesaw, ratchet tightener, wedge, pulley</td></tr>
+    <tr><td>Send signal when ϑ ≥ ϑ<sub>A</sub></td><td>Expansion: Δl = α·l·ϑ</td><td>Bimetallic strip switch; mercury thermometer contact</td></tr>
+  </table></div>
+  <p><b>Examples from the catalogue of 87 effects:</b> lever, wedge, pulley (statics); elastic strain, shear, twist (elasticity); inertia, centrifugal force, gravity, Coriolis (dynamics); Coulomb and rolling friction, stick-slip; resonance; adhesion, capillary effect, osmosis, piezo effect; Boyle and Gay-Lussac (gases); Bernoulli, Torricelli, Hagen-Poiseuille, Magnus effect, drag (flows); Ohm's law, Coulomb force; Lorentz force, Hall effect, induction, eddy currents; Peltier effect; thermal expansion; conduction, convection, radiation; Doppler effect.</p>
+
+  <h3>Three ways to connect parts</h3>
+  <div class="tbl"><table>
+    <tr><th>Connection</th><th>How it carries load</th><th>Examples</th></tr>
+    <tr><td><b>Force (friction) connection</b></td><td>Normal force × friction: F<sub>F</sub> = μ·F<sub>N</sub> must exceed the load</td><td>Shaft-hub interference (press/shrink) fit, with or without elastic inserts; clamping; preloaded bolted joint; taper fit</td></tr>
+    <tr><td><b>Form (shape) connection</b></td><td>Shapes interlock; load spread over a surface, p = F/A</td><td>Key and keyway, spline, pins, rivets, snap fit, T-slot, dovetail, shear-loaded fitted bolt or shear sleeve</td></tr>
+    <tr><td><b>Material connection</b></td><td>Material bonds the parts</td><td>Welding, adhesive bonding, soldering</td></tr>
+  </table></div>
+  <div class="warn"><b>Avoid double fits:</b> a taper seat that is also pressed against a shaft collar locates the hub twice, so the interference pressure can't be determined. Use a taper with no collar, or a cylindrical seat with a collar.</div>
+  <h3>Pulley (block and tackle)</h3>
+  <div class="eq">F₁ = F₂ / n   (n = number of rope-carrying rolls)   ·   F₂ = F₁ + F₀</div>
+  <p>Lifting 100 N by 10 cm: with 1 roll you pull 100 N over 10 cm; with 2 rolls 50 N over 20 cm; with 3 rolls 33⅓ N over 30 cm; with 4 rolls 25 N over 40 cm. The work stays the same.</p>
+
+  <h2 id="n6">Ch 6 · Concept selection and evaluation</h2>
+  <h3>Creating concepts from a classification scheme</h3>
+  <ul>
+    <li>Pick one solution principle per subfunction and draw a line through the scheme: each line is a combination of principles (a concept).</li>
+    <li>Check that the combined principles are compatible, and drop combinations that clash or break the requirements.</li>
+    <li>Make the concepts truly different, e.g. by complexity (low, medium, high), energy domain (mechanical, hydraulic, pneumatic, electrical, thermal, hybrid) or degree of automation (manual, semi-automatic, fully automatic).</li>
+    <li>Each team member hand-sketches one concept so the alternatives can be compared.</li>
+  </ul>
+  <h3>The 5 evaluation steps</h3>
+  <ol>
+    <li><b>Identify the evaluation criteria</b> from the requirements list and a checklist (function, working principle, embodiment, safety, ergonomics, production, quality control, assembly, transport, operation, maintenance, recycling, costs).</li>
+    <li><b>Weight the criteria</b> by their importance to the overall value (weighting factors that add up to 100%).</li>
+    <li><b>Assess each concept and assign points:</b> 0–10 (use-value analysis) or 0–4 (VDI 2225).</li>
+    <li><b>Find the overall value</b> of each concept: the sum of points × weight.</li>
+    <li><b>Compare the concepts</b> and pick the best. Then review the leaders, combine their strongest subfunctions into an improved concept, sketch it, and score it with the same criteria; it should score higher. This completes conceptual design.</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th></th><th>Use-value (cost-benefit) analysis</th><th>VDI Guideline 2225</th></tr>
+    <tr><td>Criteria</td><td>Hierarchical objectives tree from the requirements</td><td>Compile the important technical characteristics and minimum demands</td></tr>
+    <tr><td>Weighting</td><td>Step-by-step weighting; drop unimportant criteria</td><td>Weights only if criteria differ markedly in importance</td></tr>
+    <tr><td>Points</td><td>0–10 (0 = absolutely useless … 10 = ideal)</td><td>0–4 (0 unsatisfactory, 1 just tolerable, 2 adequate, 3 good, 4 very good/ideal)</td></tr>
+    <tr><td>Overall value</td><td>Weighted sum (use-value)</td><td>Technical rating, with or without weights; compared with the economic rating in an s-diagram (strength diagram)</td></tr>
+    <tr><td>Extras</td><td>Estimates the uncertainties and builds use-value profiles to find weak spots</td><td>Identifies weak characteristics by a few points</td></tr>
+  </table></div>
+  <h3>Worked example: compressed-air device (0–4 scale)</h3>
+  <div class="tbl"><table>
+    <tr><th>Criterion</th><th>Weight</th><th>C1</th><th>C2</th><th>C3</th></tr>
+    <tr><td>Functionality</td><td class="n">20%</td><td class="n">4 → 0.80</td><td class="n">3 → 0.60</td><td class="n">4 → 0.80</td></tr>
+    <tr><td>Safety</td><td class="n">15%</td><td class="n">4 → 0.60</td><td class="n">3 → 0.45</td><td class="n">3 → 0.45</td></tr>
+    <tr><td>Ergonomics</td><td class="n">15%</td><td class="n">4 → 0.60</td><td class="n">3 → 0.45</td><td class="n">2 → 0.30</td></tr>
+    <tr><td>Working principles</td><td class="n">10%</td><td class="n">4 → 0.40</td><td class="n">4 → 0.40</td><td class="n">4 → 0.40</td></tr>
+    <tr><td>Efficiency</td><td class="n">10%</td><td class="n">2 → 0.20</td><td class="n">3 → 0.30</td><td class="n">3 → 0.30</td></tr>
+    <tr><td>Manufacturing</td><td class="n">10%</td><td class="n">1 → 0.10</td><td class="n">3 → 0.30</td><td class="n">3 → 0.30</td></tr>
+    <tr><td>Cost</td><td class="n">10%</td><td class="n">1 → 0.10</td><td class="n">3 → 0.30</td><td class="n">3 → 0.30</td></tr>
+    <tr><td>Service life</td><td class="n">5%</td><td class="n">3 → 0.15</td><td class="n">4 → 0.20</td><td class="n">1 → 0.05</td></tr>
+    <tr><td>Maintenance</td><td class="n">5%</td><td class="n">3 → 0.15</td><td class="n">3 → 0.15</td><td class="n">2 → 0.10</td></tr>
+    <tr><th>Overall</th><th class="n">100%</th><th class="n">3.10</th><th class="n">3.15 (best)</th><th class="n">3.00</th></tr>
+  </table></div>
+  <p><b>House of Quality (Boeing example):</b> rate each concept 0 (violation/impossible), 1 (slightly favourable), 3 (moderately) or 9 (highly favourable) per attribute, multiply by the attribute weight (1–10), and sum. Concept 8 ranked first with 457.</p>
+
+  <h2 id="n7">Ch 7 · Power transmission: shafts and associated parts</h2>
+  <p>Power transmission elements carry mechanical energy from a source (a motor) to where it is needed: shafts (torque and rotation), bearings (support with low friction), gears, chains and belts (change speed, torque or direction), couplings and clutches (connect shafts, absorb slight misalignment). Springs store and release energy.</p>
+  <div class="tbl"><table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td><b>Shaft</b></td><td>Rotating member, usually circular. Gives an axis of rotation, transmits power, and positions and mounts gears, pulleys and bearings.</td></tr>
+    <tr><td><b>Axle</b></td><td>Non-rotating member that carries <b>no torque</b>; it supports rotating wheels and pulleys.</td></tr>
+    <tr><td><b>Spindle</b></td><td>A short shaft.</td></tr>
+  </table></div>
+  <h3>Mounting parts on shafts</h3>
+  <div class="tbl"><table>
+    <tr><th>Element</th><th>Function</th></tr>
+    <tr><td>Key and keyway</td><td>Transmits torque between the shaft and a gear, pulley or coupling hub (form connection)</td></tr>
+    <tr><td>Spline</td><td>Many teeth around the shaft; higher torque, and hubs can slide axially</td></tr>
+    <tr><td>Pin</td><td>Secures a part on the shaft and stops relative motion</td></tr>
+    <tr><td>Set screw / collar with set screw</td><td>Locates or holds parts axially; low-power drives only</td></tr>
+    <tr><td>Retaining (snap) ring</td><td>A semi-flexible ring that snaps into a groove; allows rotation but stops axial movement</td></tr>
+    <tr><td>Shaft shoulder</td><td>A step in diameter that a bearing or gear is pressed against for axial location</td></tr>
+    <tr><td>Nut and cotter pin, sleeves (spacers), split hub</td><td>Axial location</td></tr>
+    <tr><td>Press or shrink fit</td><td>Interference fit; torque carried by friction</td></tr>
+    <tr><td>Tapered interference fit</td><td>Much lower stress than a cylindrical press fit</td></tr>
+    <tr><td>Lock (crown) nut + tab washer</td><td>Secures a bearing axially; the washer tab stops the nut loosening</td></tr>
+    <tr><td>Seal ring (oil or felt seal)</td><td>Keeps lubricant in and dirt out</td></tr>
+    <tr><td>Coupling hubs</td><td>Connect two shafts for torque transfer</td></tr>
+  </table></div>
+  <h3>Shaft design</h3>
+  <ul>
+    <li><b>Issues:</b> geometry (stepped cylinders), deflection and rigidity (bending, torsion), static and fatigue strength.</li>
+    <li><b>Procedure:</b> 1 static free-body diagram → 2 moment and torque diagrams → 3 locate the critical cross-section → 4 stress analysis for sizing.</li>
+    <li><b>Stress concentrations:</b> fillets on shoulders, holes for pins, grooves for snap rings. Relief grooves (undercuts) at shoulders reduce them and improve fatigue life.</li>
+  </ul>
+  <div class="eq">Axial: σ = 4F / (πd²)  ·  Bending: σ = My/I = 32M / (πd³)  ·  Torsion: τ = 16T / (πd³)</div>
+  <p><b>Guidelines:</b> keep shafts short and minimise cantilevers; hollow shafts have a better stiffness-to-mass ratio but cost more; shape the shaft to reduce stress concentrations; gears give radial, tangential and axial loads; respect bearing deflection limits or the shaft binds; gear separation under 0.13 mm and slope change under 0.03°; keep the natural frequency high and avoid the critical speed.</p>
+
+  <h2 id="n7b">Ch 7 · Bearings</h2>
+  <p><b>Functions:</b> support and guide moving parts, carry radial, axial (thrust) or combined loads, reduce friction and wear, and position parts accurately. Two kinds of friction: sliding and rolling.</p>
+  <h3>Sliding bearings (bushings)</h3>
+  <ul>
+    <li><b>Configurations:</b> solid sleeve, flanged, clenched, and split bi-material bushings (metal outside, plastic inside). Linear bearings run on rails or shafts (3D printers, sliding doors); rotary/journal bearings carry a shaft turning in a lubricated sleeve.</li>
+    <li><b>Plain metallic</b> (bronze, brass, steel, cast iron): needs oil or grease. <b>Hydrodynamic</b>: the oil film is built by rotation (engine crankshaft). <b>Hydrostatic</b>: an external pump pressurises the film even at zero speed (machine-tool spindles).</li>
+    <li><b>Sintered</b> porous bronze or iron soaked in oil: self-lubricating; oil seeps out when warm and is drawn back on cooling.</li>
+    <li><b>Polymer</b> (PTFE, POM, graphite or MoS₂ fillers): solid lubricant, runs dry; food, medical, aerospace and vacuum use.</li>
+    <li><b>+</b> quiet, simple, compact, good damping, high and impact load capacity, tolerant of dirt and misalignment, good at high speed and oscillation. <b>−</b> high start-up friction and wear, needs proper lubrication, makes heat, complex lube systems for the hydro types, poor at low speed, hard to replace.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th></th><th>Hydrodynamic</th><th>Hydrostatic</th><th>Rolling</th></tr>
+    <tr><td>Load carried by</td><td>Oil film from rotation</td><td>Oil film from an outside pump</td><td>Rolling bodies</td></tr>
+    <tr><td>Start-up friction</td><td>Large</td><td>Zero</td><td>Low</td></tr>
+    <tr><td>Running friction</td><td>Moderate</td><td>Low (fluid)</td><td>Low (rolling)</td></tr>
+    <tr><td>Life</td><td>Limited by wear at start and stop</td><td>Unlimited</td><td>Limited by fatigue</td></tr>
+    <tr><td>Lubrication cost</td><td>Low</td><td>High</td><td>Low</td></tr>
+  </table></div>
+  <h3>Rolling-element bearings</h3>
+  <ul>
+    <li><b>Parts:</b> the inner ring (on the shaft, rotates), the outer ring (in the housing, usually stationary), the rolling elements (balls or rollers), and the cage (spaces and guides the elements).</li>
+    <li><b>+</b> low start-up and running friction, high efficiency, standardised and interchangeable, simple lubrication, precise and rigid, easy to install, carry combined loads, compact. <b>−</b> little damping, noisy at high speed, lower load capacity for their size, sensitive to misalignment and shock, finite fatigue life, special types are expensive.</li>
+    <li><b>Ball vs roller:</b> balls have point contact, lower friction, higher speed and lower cost, and take modest thrust. Rollers have line contact, so they are stiffer with higher load capacity; among rollers only tapered ones take axial load.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Type</th><th>Carries</th><th>Notes</th></tr>
+    <tr><td>Deep groove (Conrad)</td><td>Radial + moderate thrust both ways</td><td>The most common; small and medium electric motors</td></tr>
+    <tr><td>Filling notch</td><td>Higher radial, weaker thrust</td><td>Slot lets more balls in</td></tr>
+    <tr><td>Angular contact</td><td>Radial + thrust one way</td><td>Used in pairs</td></tr>
+    <tr><td>Shielded / sealed</td><td>—</td><td>Shield: non-rubbing washer. Seal: rubs the inner race; better protection but more friction</td></tr>
+    <tr><td>Self-aligning (internal or external)</td><td>Radial</td><td>Compensates for angular misalignment</td></tr>
+    <tr><td>Double row</td><td>Higher radial and thrust</td><td></td></tr>
+    <tr><td>Thrust ball</td><td>Pure axial</td><td>Single or double direction</td></tr>
+    <tr><td>Cylindrical roller</td><td>High radial, no thrust</td><td>Slower speed rating</td></tr>
+    <tr><td>Spherical roller</td><td>Very high radial + moderate thrust</td><td>Self-aligning; expensive, more friction</td></tr>
+    <tr><td>Needle</td><td>Highest radial for its space</td><td>Rollers with length/diameter &gt; 4; no thrust</td></tr>
+    <tr><td>Tapered roller</td><td>High radial + high axial</td><td>Used in pairs; mounting can be adjusted</td></tr>
+  </table></div>
+  <h3>Arrangement and mounting</h3>
+  <ul>
+    <li><b>Locating bearing:</b> takes radial and axial loads and fixes the shaft axially. <b>Non-locating bearing:</b> radial only, and lets the shaft slide for thermal expansion and tolerances. Use one locating plus one or more non-locating (tapered pairs can be adjusted instead).</li>
+    <li>Mount bearings in pairs so their radial forces resist moments. Press against a shoulder or a retaining ring, keep them concentric, consider preload to remove play, follow the press/slip fit guidelines, and check shaft hardness.</li>
+    <li><b>Securing the inner ring:</b> set-screw collar, snap ring, locknut with a jam nut, or a press-fitted ring. <b>Securing the outer ring:</b> housing cover with a screw, retaining ring + cover, internal retaining ring in a groove.</li>
+  </ul>
+  <h3>Selection, ratings and failure</h3>
+  <ul>
+    <li><b>10 selection factors:</b> space, load type and size, misalignment, precision, speed, quiet running, stiffness, axial displacement, ease of mounting, integral seals.</li>
+    <li><b>ABEC grades</b> 1, 5, 7, 9 (1 = normal, 9 = finest, about 5× tighter); RBEC for rollers.</li>
+    <li><b>Static rating C₀:</b> the maximum load before damage when not rotating. <b>Dynamic rating C:</b> the load giving 9×10⁷ revolutions at 90% reliability (3000 h at 500 rpm).</li>
+    <li><b>Failure modes:</b> 1 surface fatigue (the dominant one: cyclic Hertzian subsurface shear causes cracks, spalling and pits, starting on the raceways) · 2 wear · 3 corrosion · 4 overheating · 5 misalignment · 6 seizure · 7 creep · 8 electrical erosion.</li>
+  </ul>
+
+  <h2 id="n8">Ch 8 · Dimensioning: stepped shaft and pulley mount</h2>
+  <h3>Stepped shaft (worked example)</h3>
+  <p>The critical sections are the largest one (it carries the largest bending and torsion) and the smallest one (it governs stress concentration and overall safety). The example carries T = 2756 N·m and M<sub>b,max</sub> = 2514 N·m.</p>
+  <div class="eq">τ = 16T / (πd³)   ⇒   d<sub>min</sub> = (16T / (π·τ<sub>allow</sub>))<sup>1/3</sup></div>
+  <div class="tbl"><table>
+    <tr><th>Step</th><th>Rule</th><th>Result</th></tr>
+    <tr><td>Minimum diameter</td><td>From the torsion equation</td><td class="n">≈ 44 mm (slide)</td></tr>
+    <tr><td>d₁ motor-mount end (k6)</td><td>Set by the given motor mount</td><td class="n">67 mm</td></tr>
+    <tr><td>d₂ shaft seal (h11)</td><td>1.15 &lt; D/d &lt; 1.5 → 77–100.5 mm; choose a standard seal</td><td class="n">80 mm</td></tr>
+    <tr><td>d₃ bearings (m6)</td><td>Step of at least 5 mm; standard ball bearing bore</td><td class="n">85 mm</td></tr>
+    <tr><td>d₄ spur gear (s6)</td><td>Step of at least 5 mm</td><td class="n">90 mm</td></tr>
+    <tr><td>d₅ collar (largest)</td><td>Steps of about 10 mm; shoulder for the gear and bearing</td><td class="n">105 mm</td></tr>
+  </table></div>
+  <div class="warn"><b>Check this:</b> plugging T = 2756 N·m and τ = 40 MPa into the formula gives about 70.5 mm, not 44 mm. The slide's 44 mm matches τ ≈ 160 MPa. Know the method, and use whatever τ the exam gives you.</div>
+  <p>The finished drawing has a total length of 420 mm, DIN 509-E 0.8×0.3 relief grooves at the shoulders, a keyway on the 67 mm end, and surface finishes Rz 6.3 and Rz 3.2.</p>
+  <h3>Pulley mount</h3>
+  <p>The parts are the pulley (rope sheave), an axle with axial securing by a set screw, the frame or support (a web between flanges), the screw fastening, and the base (foundation).</p>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th>Rule of thumb</th><th>Example (d = 40 mm)</th></tr>
+    <tr><td>Hub (bearing point) length</td><td>L/d = 1.2 … 2.0</td><td class="n">L = 50 mm</td></tr>
+    <tr><td>Hub outer diameter</td><td>D/d = 2.0 … 2.2</td><td class="n">80–88 → 80 mm</td></tr>
+    <tr><td>Hole to corner or edge</td><td>a<sub>min</sub> = 1.5d</td><td></td></tr>
+    <tr><td>Hole to hole</td><td>m = (3 … 6)d</td><td></td></tr>
+    <tr><td>Usable thread length</td><td>t<sub>min</sub> = 1.25d</td><td></td></tr>
+    <tr><td>Base-plate holes</td><td>&gt; 1.5e from the edges, where e = wrench size; leave wrench clearance of about e</td><td></td></tr>
+  </table></div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<style>
+.deck{display:grid;gap:14px;justify-items:center}
+.fc{width:min(640px,100%);min-height:280px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 1px 0 var(--line),0 10px 30px -18px #1240e055;padding:26px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative}
+.fc .tag{position:absolute;top:12px;left:16px;font-size:13px;color:var(--cobalt);font-weight:600}
+.fc .side{position:absolute;top:12px;right:16px;font-size:13px;color:var(--mute)}
+.fc .q{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(20px,3vw,26px);line-height:1.25}
+.fc .a{font-size:17px;white-space:pre-line}
+.fc.back{background:var(--zone)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.prog{font-variant-numeric:tabular-nums}
+</style>
+<section id="v-cards" class="view" aria-label="Flashcards">
+  <h2 style="font-size:32px">Flashcards</h2>
+  <p class="lead">Click the card or press Space to flip. Use the ← → keys to move. Mark a card "Got it" to drop it from the deck; your progress stays in this browser.</p>
+  <div class="bar" id="cardFilters"></div>
+  <div class="deck">
+    <div class="fc" id="fc" tabindex="0" role="button" aria-live="polite"></div>
+    <div class="ctrl">
+      <button class="btn ghost" id="fcPrev">← Prev</button>
+      <button class="btn ghost" id="fcAgain">Again</button>
+      <button class="btn" id="fcGot">Got it</button>
+      <button class="btn ghost" id="fcNext">Next →</button>
+    </div>
+    <div class="ctrl small"><span class="prog" id="fcProg"></span> · <button class="chip" id="fcShuffle">Shuffle</button> <button class="chip" id="fcReset">Reset progress</button></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<style>
+.qbox{max-width:720px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:24px}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:10px}
+.qtext{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--cobalt)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.why{margin-top:14px;padding:12px 14px;border-left:3px solid var(--cobalt);background:var(--zone);border-radius:0 8px 8px 0}
+.score{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(40px,8vw,64px);color:var(--cobalt);line-height:1}
+.miss{margin:14px 0 0;padding-left:20px}.miss li{margin:8px 0}
+</style>
+<section id="v-quiz" class="view" aria-label="Quiz">
+  <h2 style="font-size:32px">Quiz</h2>
+  <p class="lead">Pick a chapter and a length. Each answer shows the reason from the lectures, and the end screen lists what you missed.</p>
+  <div class="bar" id="quizFilters"></div>
+  <div class="bar">
+    <label class="small" for="qLen">Questions</label>
+    <select id="qLen" class="chip"><option>10</option><option selected>20</option><option value="999">All</option></select>
+    <button class="btn" id="qStart">Start quiz</button>
+  </div>
+  <div class="qbox" id="qbox"><p class="small">Press Start quiz.</p></div>
+</section>
+
+<!-- ================= PARTS ================= -->
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pfig{border:1px solid var(--line);border-radius:14px;background:var(--card);aspect-ratio:4/3;display:grid;place-items:center;padding:12px}
+.pfig svg{width:100%;height:100%;max-height:340px}
+.pfig svg *{vector-effect:non-scaling-stroke}
+.s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:var(--zone);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.f2{fill:color-mix(in srgb,var(--cobalt) 30%,var(--card));stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.hatch{fill:url(#hatch);stroke:var(--ink);stroke-width:1.6}
+.cl{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:10 3 2 3}
+</style>
+<section id="v-parts" class="view" aria-label="Name the part">
+  <h2 style="font-size:32px">Name the part</h2>
+  <p class="lead">The exam asks you to name machine elements from pictures and say what they do. These are simplified drawings (mostly cross-sections). Name it, then check the answer.</p>
+  <div class="pgrid">
+    <div class="pfig" id="pfig"></div>
+    <div>
+      <div class="qhead"><span id="pnum"></span><span id="pscore"></span></div>
+      <div class="opts" id="popts"></div>
+      <div id="pwhy"></div>
+      <div class="bar" style="margin-top:14px"><button class="btn" id="pnext">Next part →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULATORS ================= -->
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.calc{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.calc h3{font-size:20px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;margin:8px 0}
+.row input{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:right}
+.out{margin-top:12px;background:var(--zone);border-radius:10px;padding:12px 14px}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:32px;color:var(--cobalt);line-height:1.1;white-space:nowrap}
+.out table{font-size:14px}
+</style>
+<section id="v-calc" class="view" aria-label="Calculators">
+  <h2 style="font-size:32px">Calculators</h2>
+  <p class="lead">Use these to check exam-style dimensioning by hand: the critical shaft diameter, the stepped-shaft rules, the pulley-mount hub and holes, the block and tackle, and a weighted concept score.</p>
+  <div class="cgrid">
+    <div class="calc">
+      <h3>Minimum shaft diameter (torsion)</h3>
+      <div class="row"><label for="cT">Torque T (N·m)</label><input id="cT" type="number" value="2756" step="any"></div>
+      <div class="row"><label for="cTau">Allowable τ (MPa)</label><input id="cTau" type="number" value="40" step="any"></div>
+      <div class="out"><div class="small">d<sub>min</sub> = (16T / πτ)<sup>1/3</sup></div><div class="big" id="cD"></div><div class="small" id="cDn"></div></div>
+    </div>
+    <div class="calc">
+      <h3>Stepped-shaft rules</h3>
+      <div class="row"><label for="sD1">Smaller diameter d (mm)</label><input id="sD1" type="number" value="67" step="any"></div>
+      <div class="out" id="sOut"></div>
+    </div>
+    <div class="calc">
+      <h3>Pulley mount: hub and holes</h3>
+      <div class="row"><label for="pd">Axle diameter d (mm)</label><input id="pd" type="number" value="40" step="any"></div>
+      <div class="row"><label for="hd">Screw/hole diameter (mm)</label><input id="hd" type="number" value="10" step="any"></div>
+      <div class="out" id="pOut"></div>
+    </div>
+    <div class="calc">
+      <h3>Block and tackle</h3>
+      <div class="row"><label for="bF">Load F₂ (N)</label><input id="bF" type="number" value="100" step="any"></div>
+      <div class="row"><label for="bN">Rolls n</label><input id="bN" type="number" value="4" min="1" step="1"></div>
+      <div class="row"><label for="bH">Lift h (cm)</label><input id="bH" type="number" value="10" step="any"></div>
+      <div class="out" id="bOut"></div>
+    </div>
+    <div class="calc" style="grid-column:1/-1">
+      <h3>Weighted concept score (0–4 scale)</h3>
+      <p class="small">Preloaded with the compressed-air device example. Edit the weights (%) or points (0–4) and the overall scores update.</p>
+      <div class="tbl"><table id="evalT"></table></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<footer><div class="wrap">Unofficial student review for MAE 471 (CSULB). Summarised from the course lectures; check anything you're unsure of against your own notes.</div></footer>
+
+<script>
+{
+/* ---------- data ---------- */
+const CH = {5:"Ch 5 Conceptual design",6:"Ch 6 Evaluation",7:"Ch 7 Machine elements",8:"Ch 8 Dimensioning"};
+const CARDS = [
+[5,"What are the four families of solution-finding methods?","Conventional, intuitive, discursive, and methods for combining solutions."],
+[5,"Which four factors decide which solution-finding method to use?","The particular problem, the available information, the state of the process, and the designers' skills and experience."],
+[5,"List the 4 conventional methods.","(1) Conventional techniques\n(2) Analysis of natural systems (bionics)\n(3) Analysis of existing technical systems\n(4) Measurements and model tests"],
+[5,"What are 'conventional techniques'?","Searching the literature, analysing trade publications, surveying exhibitions and fairs, assessing competitors' catalogues, and exploring patents."],
+[5,"Analysis of existing technical systems: which systems are analysed?","Competitors' products or production methods, your own company's older products and methods, and similar products whose subfunctions match part of your function structure."],
+[5,"Measurements and model tests rely on what?","Measurements on existing systems and model tests, supported by similarity analysis (e.g. is a water valve good for oil?)."],
+[5,"List the 6 intuitive methods.","Brainstorming, Method 635, Gallery method, Delphi method, Synectics, Combination of methods."],
+[5,"List the 3 discursive methods.","(11) Systematic study of physical processes\n(12) Systematic search with classification schemes\n(13) Use of design catalogues"],
+[5,"Advantages of intuitive methods?","They draw on experience, can give breakthrough ideas outside conventional frameworks, and are faster than systematic approaches."],
+[5,"Disadvantages of intuitive methods?","Unpredictable and inconsistent; the right idea can't be forced; new technology may not reach the designer; subjective and biased; hard to justify or communicate to a team."],
+[5,"Brainstorming guidelines?","5–15 people, a leader, 30–45 min, no killer phrases, write or sketch every idea, experts review and grade the results afterwards."],
+[5,"When is brainstorming indicated?","When no practical solution principle has been found, when in a deadlock, or when totally new solutions are sought."],
+[5,"Method 635: what do 6, 3 and 5 mean?","6 people each write 3 solutions; each sheet is passed on until the other 5 have extended every solution."],
+[5,"Method 635 pros and cons?","+ A good idea is developed systematically and is traceable to its 'inventor' (patents).\n− Less individual creativity; no stimulation from group activity."],
+[5,"The 5 steps of the gallery method?","1 Introduction (the leader presents the problem)\n2 Idea generation (15 min)\n3 Association (sheets hung like a gallery and discussed)\n4 Idea generation 2\n5 Selection (review, classify, select)"],
+[5,"Why is the gallery method good for embodiment problems?","It mixes individual and group work and uses sketches, which are easy to include, exchange and keep."],
+[5,"Delphi method?","Experts give written opinions (consultation). Reserve it for fundamental studies of long-term developments or company policy. Named after the Oracle of Delphi."],
+[5,"Synectics: how does it differ from brainstorming?","It develops ideas from analogies in non-technical or semi-technical fields. At most 7 people, with a leader."],
+[5,"The 5 steps of synectics?","1 Present the problem\n2 Reject familiar assumptions using analogies\n3 Analyse one analogy\n4 Compare it with the problem\n5 Develop a new idea and a possible solution"],
+[5,"What defines a discursive method?","A deliberate, step-by-step approach that can be steered and communicated. Intuition can act within single steps but not on the overall task."],
+[5,"Systematic study of physical processes: the idea?","Take the equation y = f(u, v, w) of a known effect, vary one quantity and keep the others constant; each relationship gives a solution variant."],
+[5,"Capillary viscometer: the law and the 4 variants?","η ~ Δp·r⁴/(V̇·l). Measure Δp (V̇, r, l constant); vary r; vary l; or measure the change in V̇."],
+[5,"Classification scheme: what is it?","A morphological matrix with subfunctions on one axis and solution principles on the other (both orientations are used). Classify by energy type, physical effect, working geometry, motion and material. One pick per subfunction gives a combination of principles."],
+[5,"What must design catalogues provide?","Quick, problem-oriented access to solutions; the widest range of solutions (extendable); interdisciplinary use; data for both conventional and computer-aided design."],
+[5,"Function structure?","The overall function (black box with energy, material and signal flows in and out) broken into connected subfunctions."],
+[5,"Bionics: definition?","Applying biological methods and systems found in nature to the design of engineering systems (biomimicry, biomimetics)."],
+[5,"Kingfisher → ?","The Japanese bullet-train nose, which cut the loud boom when the train left tunnels."],
+[5,"Boxfish → ?","Mercedes-Benz bionic car, Cd 0.06 (the ideal water drop is 0.04)."],
+[5,"Shark skin → ?","Riblet foil on the Airbus A320/A340, saving up to 2.4 t of fuel."],
+[5,"Lotus effect → ?","A hydrophobic micro-structured, self-cleaning surface: Lotusan exterior coating."],
+[5,"Velcro was inspired by?","Burrs stuck to George de Mestral's pants and dog after a hike in 1948 (hooks and loops)."],
+[5,"Humpback whale → ?","Tubercle (bump) turbine blades: quieter, more reliable, better in turbulent wind."],
+[5,"Working principle = ?","Physical effect + geometric and material characteristics; it fulfils a subfunction."],
+[5,"Physical effect and principle for 'transfer torque'?","Coulomb friction, F_F = μ·F_N → force connection (press/shrink fit, clamping)."],
+[5,"Physical effect for 'amplify muscular force'?","Lever, F_A·a = F_B·b (one- or two-sided); also the wedge and the pulley. Examples: pliers, crowbar, nutcracker, ratchet tightener."],
+[5,"Physical effect for 'send signal when temperature ≥ limit'?","Thermal expansion, Δl = α·l·ϑ → bimetallic strip or mercury contact."],
+[5,"Name 3 ways to connect parts.","Force (friction) connection, form (shape) connection, material connection."],
+[5,"Examples of force (friction) connections?","Shaft-hub interference (press/shrink) fit with or without elastic inserts, clamping joints, preloaded bolted joints, taper fits."],
+[5,"Examples of form connections?","Keys, splines, pins, rivets, snap fits, T-slots, dovetails, shear-loaded fitted bolts or shear sleeves."],
+[5,"Examples of material connections?","Welding, adhesive bonding, soldering."],
+[5,"What is a double fit, and the fix?","A taper seat also pressed against a shaft collar locates the hub twice, so the interference pressure is unknown. Use a taper with no collar, or a cylindrical seat with a collar."],
+[5,"Pulley force formula?","F₁ = F₂/n (n = number of rolls), F₂ = F₁ + F₀. With 4 rolls, 100 N needs 25 N of pull, but the rope moves 4× as far."],
+[6,"How are concepts created from a classification scheme?","Choose one solution principle per subfunction (a line through the matrix), check the choices are compatible, and repeat to get different combinations of principles. Differentiate them by complexity, energy domain or degree of automation, and sketch each one."],
+[6,"The 5 steps of concept evaluation?","1 Identify the criteria (requirements list + checklist)\n2 Weight the criteria\n3 Assess and assign points (0–10 or 0–4)\n4 Overall value = Σ points × weight\n5 Compare the variants"],
+[6,"Where do evaluation criteria come from?","The requirements list and a checklist: function, working principle, embodiment, safety, ergonomics, production, quality control, assembly, transport, operation, maintenance, recycling, costs."],
+[6,"Use-value analysis vs VDI 2225: point scales?","Use-value analysis: 0–10 (0 absolutely useless … 10 ideal).\nVDI 2225: 0–4 (0 unsatisfactory, 1 just tolerable, 2 adequate, 3 good, 4 very good/ideal)."],
+[6,"How does VDI 2225 handle weighting?","It uses weighting factors only when the criteria differ markedly in importance."],
+[6,"What does VDI 2225 add for economics?","A technical rating compared with an economic rating in an s-diagram (strength diagram)."],
+[6,"Compressed-air example: which concept won?","C2 with 3.15 (C1 3.10, C3 3.00): overall = Σ points × weight on the 0–4 scale."],
+[6,"House of Quality rating scale?","0 violation/impossible, 1 slightly favourable, 3 moderately favourable, 9 highly favourable; multiply by the weight (1–10) and sum."],
+[6,"What happens after scoring the concepts?","Review the leaders, combine their strongest subfunctions into an improved concept, hand-sketch it, and score it with the same criteria; it should score higher. This completes conceptual design."],
+[7,"Shaft vs axle vs spindle?","Shaft: rotating, transmits torque and power.\nAxle: non-rotating, carries no torque, supports rotating wheels and pulleys.\nSpindle: a short shaft."],
+[7,"Three functions of a shaft?","Provide an axis of rotation, transmit power, and position and mount gears, pulleys and bearings."],
+[7,"Ways to transmit torque from a hub to a shaft?","Keys, splines, pins, set screws (low power), press or shrink fits, and tapered interference fits (lower stress)."],
+[7,"Ways to locate parts axially on a shaft?","Shoulders, retaining (snap) rings, nut and cotter pin, sleeves (spacers), split hubs, collar and set screw."],
+[7,"Retaining (snap) ring: function?","A semi-flexible metal ring that snaps into a machined groove; it allows rotation but prevents axial movement."],
+[7,"Lock nut + tab washer: function?","The lock (crown) nut secures the bearing axially; the tab washer is bent into the nut's slot so it can't loosen."],
+[7,"The 4-step shaft design procedure?","1 Static free-body diagram\n2 Moment and torque diagrams\n3 Locate the critical cross-section\n4 Stress analysis for sizing"],
+[7,"Shaft stress formulas?","Axial σ = 4F/(πd²)\nBending σ = 32M/(πd³)\nTorsion τ = 16T/(πd³)"],
+[7,"Where are stress concentrations on a shaft?","Fillets at shoulders, holes for pins, grooves for snap rings. Relief grooves reduce them."],
+[7,"Shaft design guidelines?","Keep shafts short, minimise cantilevers, use hollow shafts for stiffness/mass (but costly), reduce stress concentrations, remember gear loads (radial, tangential, axial), respect bearing deflection limits, keep the natural frequency high, avoid the critical speed."],
+[7,"Gear-mesh deflection limits?","Gear separation from shaft deflection < 0.13 mm; change in slope of the gear axes < 0.03°."],
+[7,"Main functions of bearings?","Support and guide moving parts, carry radial, axial or combined loads, reduce friction and wear, and position parts accurately."],
+[7,"Hydrodynamic vs hydrostatic lubrication?","Hydrodynamic: rotation builds the oil film (engine crankshaft); high start-up friction.\nHydrostatic: an external pump pressurises the film even at zero speed (machine-tool spindles)."],
+[7,"How does a sintered bushing lubricate itself?","Porous bronze or iron is soaked in oil; when warm, oil seeps to the surface; on cooling it is drawn back into the pores."],
+[7,"Polymer bushings: where used?","Dry-running, maintenance-free or vacuum uses (food, medical, aerospace). PTFE or POM with graphite or MoS₂ as a solid lubricant."],
+[7,"Sliding bearing advantages?","Quiet, simple and compact, good damping, high and impact load capacity, tolerant of dirt and misalignment, good for high speed and oscillation, low maintenance (self-lubricating types)."],
+[7,"Sliding bearing disadvantages?","High start-up friction and wear, needs proper lubrication, generates heat, complex lube systems (hydro types), poor efficiency at low speed, hard to replace."],
+[7,"Four elements of a rolling bearing?","Inner ring (on the shaft, rotates), outer ring (in the housing, usually stationary), rolling elements (balls or rollers), cage (spaces and guides them)."],
+[7,"Rolling bearing advantages?","Low start-up and running friction, high efficiency, standardised and interchangeable, simple lubrication, precise and rigid, easy to install, carry combined loads, compact."],
+[7,"Rolling bearing disadvantages?","Little damping, noisy at high speed, lower load capacity for their size, sensitive to misalignment and shock, finite fatigue life, special types are costly."],
+[7,"Ball vs roller bearings?","Balls: point contact, lower friction, higher speed, cheaper, modest thrust.\nRollers: line contact, stiffer, higher load. Only tapered rollers take axial load."],
+[7,"Deep groove vs filling notch?","Deep groove (Conrad): radial plus moderate thrust both ways. Filling notch: more balls, so higher radial capacity but weaker thrust."],
+[7,"Angular contact bearings?","Radial plus thrust in one direction; normally used in pairs, one for each direction."],
+[7,"Shield vs seal?","Shield: a close-fitting, non-rubbing washer. Seal: rubs on the inner race; better against dirt and leaks but more friction and wear."],
+[7,"Needle bearing?","Rollers with length/diameter > 4; the highest radial capacity for a given radial space."],
+[7,"Tapered roller bearing?","High radial and axial ratings; used in pairs; mounting can be adjusted."],
+[7,"Spherical roller bearing?","High load and self-aligning (allows misalignment); expensive, with more friction than a ball bearing."],
+[7,"Locating vs non-locating bearing?","Locating: radial plus axial, fixes the shaft position. Non-locating: radial only, lets the shaft slide for thermal expansion and tolerances. Use one of each."],
+[7,"Ways to secure a bearing's inner ring?","Set-screw collar, snap (retaining) ring, locknut + jam (check) nut, press-fitted ring."],
+[7,"Bearing mounting rules?","One located and one non-located bearing; press against a shoulder or retaining ring; keep it concentric; consider preload; follow the fit guidelines; check shaft hardness."],
+[7,"Static vs dynamic load rating?","C₀ (static): the maximum load before damage when not rotating. C (dynamic): the load for 9×10⁷ revolutions at 90% reliability (3000 h at 500 rpm)."],
+[7,"ABEC grades?","1, 5, 7, 9: 1 = adequate for normal use, 9 = finest (about 5× tighter than grade 1). RBEC is the roller-bearing equivalent."],
+[7,"Dominant bearing failure mode?","Surface fatigue: cyclic subsurface Hertzian shear starts cracks, then spalling and pits, first on the raceways (noise, vibration, heat)."],
+[7,"The 8 bearing failure modes?","Surface fatigue, wear, corrosion, overheating, misalignment, seizure, creep, electrical erosion."],
+[7,"Bearing selection factors?","Space, load type and size, misalignment, precision, speed, quiet running, stiffness, axial displacement, ease of mounting, integral seals."],
+[8,"Critical diameters in a stepped shaft?","The largest section (carries the largest bending and torsional moments) and the smallest (governs stress concentration and overall safety)."],
+[8,"Minimum shaft diameter from torsion?","d = (16T / (π·τ_allow))^(1/3)"],
+[8,"Shaft-seal step rule?","1.15 < D/d < 1.5. With d₁ = 67 → 77–100.5 mm → standard seal 80 mm."],
+[8,"Stepped-shaft example: all diameters?","67 (k6, motor mount) → 80 (h11, seal) → 85 (m6, bearing) → 90 (s6, gear) → 105 (collar) → 85 (m6, bearing). Total length 420 mm."],
+[8,"Minimum step between shaft diameters?","At least 5 mm (bearing and gear seats); steps of about 10 mm to the largest collar."],
+[8,"Why use relief grooves (undercuts)?","They reduce stress concentration at shoulders, improving fatigue life and preventing cracks (e.g. DIN 509-E 0.8×0.3)."],
+[8,"Pulley-mount hub rules?","L/d = 1.2–2.0 and D/d = 2.0–2.2. With d = 40: L = 50 mm, D = 80–88 → 80 mm."],
+[8,"Hole and thread rules (d = hole/thread diameter)?","Hole to corner a_min = 1.5d; hole spacing m = (3…6)d; usable thread length t_min = 1.25d."],
+[8,"Base-plate hole position?","More than 1.5e from the edges, where e = the wrench size; allow wrench clearance around each screw."],
+[8,"Parts of the pulley mount?","Pulley, axle (axially secured by a set screw), frame/support (web and flanges), screw fastening, base (foundation)."]
+];
+const QUIZ = [
+[5,"Analysis of natural systems (bionics) belongs to which family?",["Conventional","Intuitive","Discursive","Combining solutions"],0,"Bionics is conventional method (2), alongside literature search, analysis of existing systems, and measurements and model tests."],
+[5,"Which is NOT an intuitive method?",["Method 635","Synectics","Use of design catalogues","Delphi method"],2,"Design catalogues are discursive method (13)."],
+[5,"Recommended brainstorming group size?",["2–4","5–15","At most 7","Exactly 6"],1,"5–15 people. At most 7 is synectics; exactly 6 is Method 635."],
+[5,"A 'killer phrase' in brainstorming is…",["A summary of agreed ideas","A remark like 'It can't be done'","The leader's closing statement","An analogy from nature"],1,"Killer phrases such as 'We've heard it all before' or 'It won't work' are not allowed."],
+[5,"In Method 635, how many solutions does each person write per round?",["6","5","3","35"],2,"6 people, 3 solutions each, extended by the 5 others."],
+[5,"A main advantage of Method 635 is…",["Strong group stimulation","Ideas can be traced back to their originator","It needs no leader","It produces solutions fastest"],1,"Traceability matters for patents and rights. Its downside is less stimulation, since there is no group activity."],
+[5,"Which method hangs results on a wall to look at and discuss?",["Gallery method","Delphi method","Synectics","Brainstorming"],0,"Step 3 of the gallery method, the association step, hangs the sheets like an art gallery."],
+[5,"The Delphi method is best reserved for…",["Embodiment sketches","Long-term developments and company policy","Quick deadlocks in a meeting","Choosing bearings"],1,"Experts give written opinions; it suits fundamental, long-term questions."],
+[5,"Synectics differs from brainstorming because it…",["Bans sketches","Uses analogies from non-technical fields","Uses written expert consultation","Needs exactly 6 people"],1,"Synectics uses analogies from other spheres, with at most 7 people."],
+[5,"Discursive methods are characterised by…",["Sudden insight","A deliberate, step-by-step approach that can be communicated","Expert polling","Copying competitors"],1,"Intuition may act within individual steps, but not on the overall task."],
+[5,"For a capillary viscometer, η ~ Δp·r⁴/(V̇·l). Measuring Δp while holding V̇, r and l constant is an example of…",["Synectics","Systematic study of physical processes","Gallery method","Measurements and model tests"],1,"Discursive method (11): vary one variable of y = f(u, v, w) and hold the rest constant."],
+[5,"A morphological matrix of subfunctions vs solution principles is a…",["Function structure","Classification scheme","Design catalogue","House of Quality"],1,"Classification scheme: one pick per subfunction gives a combination of principles."],
+[5,"Japan's bullet-train nose was modelled on the…",["Boxfish","Kingfisher","Shark","Penguin"],1,"The kingfisher dives into water beak-first with little splash, and the nose reduced the tunnel boom."],
+[5,"Velcro was inspired by…",["Lotus leaves","Burrs","Spider webs","Bamboo"],1,"George de Mestral, 1948, after burrs stuck to his pants and his dog."],
+[5,"Working principle = physical effect plus…",["Cost and schedule","Geometric and material characteristics","A requirements list","A weighting factor"],1,"A working principle builds on a physical effect plus geometry and material, and fulfils a subfunction."],
+[5,"Which physical effect does a bimetallic strip use to send a signal?",["Piezo effect","Thermal expansion","Hall effect","Capillary effect"],1,"Δl = α·l·ϑ: the two metals expand differently, so the strip bends and switches."],
+[5,"A key in a keyway transmits torque by a…",["Force (friction) connection","Form (shape) connection","Material connection","Magnetic connection"],1,"The shapes interlock, so it is a form connection."],
+[5,"A shrink fit transmits torque by a…",["Force (friction) connection","Form connection","Material connection","Lever"],0,"Interference creates a normal force; friction μ·F_N carries the torque."],
+[5,"Which is a material connection?",["Spline","Rivet","Adhesive bond","Clamping"],2,"Material connections are welded, adhesive and soldered joints. Rivets and splines are form connections."],
+[5,"A tapered hub seat that is ALSO pressed against a shaft collar is a problem because…",["It's too expensive","It is a double fit, so the fit pressure can't be determined","Tapers can't carry torque","It needs a key"],1,"Use either a taper without a collar, or a cylindrical seat with a collar."],
+[5,"With 4 rolls, what pull lifts a 100 N load?",["100 N","50 N","33.3 N","25 N"],3,"F₁ = F₂/n = 100/4 = 25 N, but the rope moves 40 cm for a 10 cm lift."],
+[5,"Lever balance (two-sided lever)?",["F_A·b = F_B·a","F_A·a = F_B·b","F_A + F_B = 0","F_A = μ·F_B"],1,"F_A·a = F_B·b, with each force times its own arm."],
+[6,"First step of concept evaluation?",["Assign points","Identify evaluation criteria from the requirements list and checklist","Compute weighted sums","Sketch concepts"],1,"Criteria → weighting → points → overall value → comparison."],
+[6,"VDI 2225 awards points on a scale of…",["0–10","0–4","1–5","0/1/3/9"],1,"VDI 2225 uses 0–4; use-value analysis uses 0–10; the House of Quality uses 0/1/3/9."],
+[6,"On the VDI 2225 scale, 2 means…",["Unsatisfactory","Just tolerable","Adequate","Good"],2,"0 unsatisfactory, 1 just tolerable, 2 adequate, 3 good, 4 very good (ideal)."],
+[6,"A concept scores 4 on Functionality (20%), 3 on Cost (30%) and 2 on Safety (50%). Overall?",["2.70","3.00","2.50","2.90"],0,"0.8 + 0.9 + 1.0 = 2.70."],
+[6,"In the compressed-air example, the winner was…",["C1 (3.10)","C2 (3.15)","C3 (3.00)","A tie"],1,"C2 at 3.15 narrowly beat C1 at 3.10."],
+[6,"VDI 2225 applies weighting factors…",["Always","Never","Only if the criteria differ markedly in importance","Only for cost"],2,"Use-value analysis always weights; VDI 2225 only when the importance differs markedly."],
+[6,"Which tool compares technical and economic ratings in VDI 2225?",["Morphological box","s-diagram (strength diagram)","Function structure","Gantt chart"],1,"The technical value is plotted against the economic value."],
+[6,"How are concepts created from a classification scheme?",["Average all solutions","Pick one solution per subfunction and combine them, checking compatibility","Pick the cheapest row","Ask experts in writing"],1,"Each line through the scheme (S11 + S22 + …) is a combination of principles."],
+[6,"After scoring, the improved final concept should…",["Copy the top scorer exactly","Combine the strongest features and score higher on the same criteria","Use new criteria","Skip sketching"],1,"Re-sketch it and re-evaluate with the same table."],
+[7,"A non-rotating member that carries no torque is a…",["Shaft","Spindle","Axle","Spline"],2,"An axle supports rotating wheels or pulleys without transmitting torque."],
+[7,"Set screws are suitable for…",["High-power drives","Low-power transmission","Bearing preload","Sealing"],1,"The slides list set screws for low-power transmission applications."],
+[7,"What reduces stress more than a conventional cylindrical press fit?",["Set screw","Tapered interference fit","Snap ring","Cotter pin"],1,"Tapered interference fits significantly reduce stress levels."],
+[7,"Bending stress in a solid round shaft?",["4F/(πd²)","32M/(πd³)","16T/(πd³)","M/(πd²)"],1,"σ = My/I = 32M/(πd³). 16T/(πd³) is torsion; 4F/(πd²) is axial."],
+[7,"Order of the shaft design procedure?",["Stress → FBD → moments → critical section","FBD → moment/torque diagrams → critical section → stress analysis","Choose bearings → FBD → stress","Critical section → FBD → stress"],1,"Free-body diagram, moment and torque diagrams, locate the critical cross-section, stress analysis for sizing."],
+[7,"Gear separation from shaft deflection should be less than…",["0.013 mm","0.13 mm","1.3 mm","0.03 mm"],1,"Less than 0.13 mm, with the slope change less than 0.03°."],
+[7,"Which bearing has ZERO start-up friction?",["Hydrodynamic","Hydrostatic","Ball bearing","Sintered bushing"],1,"An external pump lifts the journal on an oil film before it turns."],
+[7,"Engine crankshaft bearings typically use…",["Hydrostatic lubrication","Hydrodynamic lubrication","Solid PTFE","No lubrication"],1,"Rotation and oil viscosity build the oil wedge."],
+[7,"A porous, oil-impregnated bronze bushing is…",["Polymer","Sintered (self-lubricating)","Hydrostatic","Needle"],1,"Sintered bushings store oil in their pores."],
+[7,"Which is an ADVANTAGE of sliding bearings over rolling bearings?",["Lower start-up friction","Better damping of shock and vibration","Standardised sizes","Simpler lubrication at low speed"],1,"Sliding bearings damp better; rolling bearings win on start-up friction and standardisation."],
+[7,"The cage in a rolling bearing…",["Carries the radial load","Guides and spaces the rolling elements","Seals out dirt","Is pressed on the shaft"],1,"It keeps the balls or rollers evenly spaced."],
+[7,"Usually stationary and fitted in the housing:",["Inner ring","Outer ring","Cage","Shaft"],1,"The inner ring sits on the rotating shaft; the outer ring sits in the housing."],
+[7,"Angular contact ball bearings are normally…",["Used alone for pure radial load","Used in pairs, one for each thrust direction","Self-aligning","Filled through a notch"],1,"They carry axial load in one direction, so they come in pairs."],
+[7,"Seal vs shield:",["A seal rubs the inner race: better protection, more friction","A shield rubs: more friction","They are identical","A shield is for thrust only"],0,"A shield is a non-rubbing close-fitting washer."],
+[7,"Highest radial capacity for a given radial space:",["Deep groove ball","Needle roller","Thrust ball","Angular contact"],1,"Needle rollers have length/diameter > 4."],
+[7,"Which roller bearing carries significant axial load?",["Cylindrical","Needle","Tapered","Straight"],2,"Of the rollers, only tapered ones carry axial load; they are used in pairs."],
+[7,"Balls vs rollers: rollers are stiffer because of…",["Point contact","Line contact","Lower friction","Higher speed"],1,"Line contact gives more contact area, so more stiffness and load."],
+[7,"Purpose of a non-locating bearing?",["Fix the shaft axially","Allow axial movement for thermal expansion while carrying radial load","Carry pure thrust","Seal lubricant"],1,"Pair one locating bearing with a non-locating one."],
+[7,"The dynamic load rating C gives a life of…",["10⁶ rev at 50%","9×10⁷ rev at 90% reliability","3000 rev","1 year"],1,"That is 3000 h at 500 rpm."],
+[7,"Finest ABEC precision grade?",["1","5","7","9"],3,"ABEC 9 is the finest, about 5× tighter than grade 1."],
+[7,"Dominant rolling-bearing failure mode?",["Corrosion","Surface fatigue (spalling)","Creep","Electrical erosion"],1,"Cyclic subsurface Hertzian shear causes cracks, spalls and pits."],
+[7,"Stray currents through a bearing cause…",["Creep","Seizure","Electrical erosion","Wear"],2,"Pitting and roughness from current passing through the contacts."],
+[7,"A tab washer next to a lock nut…",["Seals oil","Stops the nut from loosening","Transmits torque","Sets preload alone"],1,"Its tab bends into a slot of the crown nut."],
+[8,"Minimum diameter from torsion: d = ?",["(32T/πτ)^(1/3)","(16T/πτ)^(1/3)","(4T/πτ)^(1/2)","16T/(πτ)"],1,"From τ = 16T/(πd³)."],
+[8,"The shaft-seal diameter step must satisfy…",["1.05 < D/d < 1.1","1.15 < D/d < 1.5","2.0 < D/d < 2.2","D/d > 3"],1,"With d = 67: 77–100.5 mm → standard 80 mm."],
+[8,"Minimum step for the bearing and gear seats in the example?",["1 mm","5 mm","10 mm","20 mm"],1,"80 → 85 (bearing) → 90 (gear); steps of about 10 mm to the 105 mm collar."],
+[8,"Why was d₁ = 67 mm and not the calculated minimum?",["Bearing catalogue","The given motor-mount diameter","Seal size","Collar"],1,"d₁ is set by the given motor mount (k6)."],
+[8,"Critical diameters in a stepped shaft are…",["Only the largest","The largest and the smallest","The bearing seats only","Every keyway"],1,"The largest carries the largest moments; the smallest governs stress concentration and safety."],
+[8,"Pulley hub length rule?",["L/d = 0.5–1.0","L/d = 1.2–2.0","L/d = 3–6","L/d = 1.5"],1,"With d = 40 mm, L = 50 mm."],
+[8,"Pulley hub outer diameter rule?",["D/d = 1.15–1.5","D/d = 2.0–2.2","D/d = 3–6","D/d = 1.25"],1,"With d = 40 mm, D = 80–88 → 80 mm."],
+[8,"Minimum distance from a 10 mm hole's centre to a corner?",["10 mm","12.5 mm","15 mm","30 mm"],2,"a_min = 1.5d = 15 mm."],
+[8,"Usable thread length for an M12 thread?",["12 mm","15 mm","18 mm","36 mm"],1,"t_min = 1.25d = 15 mm."],
+[8,"Spacing between holes of diameter d?",["(1–2)d","(3–6)d","1.25d","1.5d"],1,"m = (3…6)·d."],
+[8,"Relief grooves at shaft shoulders mainly…",["Hold snap rings","Reduce stress concentration and improve fatigue life","Seat keys","Reduce weight"],1,"An example is DIN 509-E undercuts."]
+];
+
+/* ---------- part drawings (simplified cross-sections) ---------- */
+const DEF = '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--zone)"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--mute)" stroke-width="1.4"/></pattern></defs>';
+const svg = (inner) => `<svg viewBox="0 0 400 300" role="img" aria-label="Machine element drawing">${DEF}${inner}</svg>`;
+const balls = (cx, cy, r) => `<circle class="f2" cx="${cx}" cy="${cy}" r="${r}"/>`;
+const PARTS = [
+ {a:"Deep groove ball bearing", d:"Inner and outer ring with one row of balls in deep grooves. Carries radial and moderate thrust in both directions; the most common bearing.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="hatch" d="M130 40h140v34h-140z"/><path class="hatch" d="M130 226h140v34h-140z"/><path class="hatch" d="M130 92h140v26h-140z"/><path class="hatch" d="M130 182h140v26h-140z"/>${balls(200,83,20)}${balls(200,217,20)}<path class="s" d="M130 74h140M130 226h140"/>`)},
+ {a:"Tapered roller bearing", d:"Cone-shaped rollers between angled raceways. High radial and axial load; used in pairs and the mounting can be adjusted.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="hatch" d="M120 40h160v30l-160 22z"/><path class="hatch" d="M120 118l160-22v22h-160z"/><path class="f2" d="M150 90l100-14 6 30-100 14z"/><path class="hatch" d="M120 260h160v-30l-160-22z"/><path class="hatch" d="M120 182l160 22v-22h-160z"/><path class="f2" d="M150 210l100 14 6-30-100-14z"/>`)},
+ {a:"Needle roller bearing", d:"Thin rollers with length/diameter > 4. The highest radial capacity for its radial space; no thrust.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="hatch" d="M90 60h220v22h-220z"/><path class="f2" d="M100 82h200v14h-200z"/><path class="hatch" d="M90 96h220v14h-220z"/><path class="hatch" d="M90 240h220v-22h-220z"/><path class="f2" d="M100 218h200v-14h-200z"/><path class="hatch" d="M90 204h220v-14h-220z"/>`)},
+ {a:"Thrust ball bearing", d:"Two flat washers (shaft and housing washer) with balls between them. Carries pure axial load only.", draw:()=>svg(`<line class="cl" x1="200" y1="20" x2="200" y2="280"/><path class="hatch" d="M60 100h110v26h-110zM230 100h110v26h-110z"/><path class="hatch" d="M60 174h110v26h-110zM230 174h110v26h-110z"/>${balls(115,150,22)}${balls(285,150,22)}<path class="s" d="M60 150H30M370 150h-30"/><path class="s" d="M200 40v30M190 60l10 10 10-10M200 260v-30M190 240l10-10 10 10"/>`)},
+ {a:"Flanged plain bushing (sliding bearing)", d:"A sleeve with a collar; the shaft slides directly on it. Carries radial load, and the flange takes light thrust and locates it in the housing.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="hatch" d="M110 60h40v-20h170v40h-210z"/><path class="hatch" d="M110 240h40v20h170v-40h-210z"/><path class="f1" d="M110 80h210v20h-210zM110 200h210v20h-210z"/><path class="s" d="M60 100h300M60 200h300"/>`)},
+ {a:"Retaining (snap) ring", d:"A semi-flexible metal ring that snaps into a groove on a shaft or in a bore; it allows rotation but stops axial movement. Lug holes take snap-ring pliers.", draw:()=>{const P=(r,deg)=>{const a=deg*Math.PI/180;return (200+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1);};const ring=`M${P(100,105)}A100 100 0 1 1 ${P(100,75)}L${P(80,75)}A80 80 0 1 0 ${P(80,105)}Z`;const lug=(deg)=>{const a=deg*Math.PI/180,x=200+92*Math.cos(a),y=150+92*Math.sin(a);return `<circle class="f1" cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="17"/><circle class="s" cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="6" style="fill:var(--bg)"/>`;};return svg(`<path class="f1" d="${ring}"/>${lug(108)}${lug(72)}`);}},
+ {a:"Parallel key in a keyway", d:"A rectangular key sits half in the shaft keyway and half in the hub keyway. Transmits torque between the shaft and the hub as a form connection.", draw:()=>svg(`<circle class="hatch" cx="200" cy="150" r="120"/><circle class="f1" cx="200" cy="150" r="70"/><path class="f2" d="M184 66h32v36h-32z"/><path class="s" d="M184 80v-0M200 150m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>`)},
+ {a:"Spline shaft", d:"Many teeth around the shaft mesh with a matching hub. Transmits high torque (form connection) and can let the hub slide axially.", draw:()=>svg(`<path class="f1" d="${(()=>{let p='';const n=10;for(let i=0;i<n;i++){const a0=i*2*Math.PI/n,a1=a0+Math.PI/n*0.5,a2=a0+Math.PI/n*1.1,a3=a0+Math.PI/n*1.6;const P=(r,a)=>(200+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1);p+=(i?'L':'M')+P(80,a0)+'L'+P(100,a1)+'L'+P(100,a2)+'L'+P(80,a3);}return p+'Z';})()}"/><circle class="s" cx="200" cy="150" r="5"/>`)},
+ {a:"Shaft collar with set screw", d:"A ring clamped to the shaft by a set screw. Gives axial location (e.g. holds a bearing's inner ring); for low loads.", draw:()=>svg(`<line class="cl" x1="20" y1="150" x2="380" y2="150"/><path class="f1" d="M40 110h320v80h-320z"/><path class="hatch" d="M160 70h80v40h-80zM160 190h80v40h-80z"/><path class="f2" d="M190 40h20v70h-20z"/><path class="s" d="M190 50h20M190 60h20"/>`)},
+ {a:"Lock (crown) nut and tab washer", d:"The slotted nut secures a bearing axially on the shaft; a tab of the washer is bent into a slot so the nut can't loosen.", draw:()=>svg(`<circle class="f1" cx="200" cy="150" r="110"/>${[0,1,2,3,4,5].map(i=>`<rect x="190" y="38" width="20" height="20" transform="rotate(${i*60} 200 150)" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>`).join('')}<circle class="s" cx="200" cy="150" r="60" style="fill:var(--card)"/><path class="f2" d="M191 90V44h18v46z"/>`)},
+ {a:"Radial shaft seal (lip seal)", d:"A rubber lip held against the shaft by a garter spring, in a metal case pressed into the housing. Keeps lubricant in and dirt out.", draw:()=>svg(`<path class="f1" d="M40 230h320v30h-320z"/><path class="hatch" d="M120 60h160v30h-160z"/><path class="f2" d="M130 90h140v30l-30 30-20 50h-40l-20-50-30-30z"/><path class="s" d="M180 200l20 30 20-30"/><circle class="f1" cx="200" cy="168" r="12"/>`)},
+ {a:"Spur gear on a keyed shaft", d:"A toothed wheel that transmits torque and changes speed or direction between parallel shafts; held to the shaft by a key.", draw:()=>svg(`<path class="f1" d="${(()=>{let p='';const n=16;for(let i=0;i<n;i++){const a0=i*2*Math.PI/n,a1=a0+Math.PI/n*0.35,a2=a0+Math.PI/n*0.9,a3=a0+Math.PI/n*1.25;const P=(r,a)=>(200+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1);p+=(i?'L':'M')+P(105,a0)+'L'+P(125,a1)+'L'+P(125,a2)+'L'+P(105,a3);}return p+'Z';})()}"/><circle class="hatch" cx="200" cy="150" r="40"/><path class="f2" d="M192 104h16v14h-16z"/>`)}
+];
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+function filterBar(el, onChange) {
+  const opts = [["all", "All chapters"], ...Object.entries(CH)];
+  let cur = "all";
+  el.innerHTML = opts.map(([k, v]) => `<button class="chip" data-k="${k}" aria-pressed="${k === "all"}">${esc(v)}</button>`).join("");
+  el.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; cur = b.dataset.k; el.querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b)); onChange(cur); });
+  return () => cur;
+}
+
+/* ---------- routing ---------- */
+const views = ["notes", "cards", "quiz", "parts", "calc"];
+function route() {
+  const h = location.hash.slice(1);
+  const v = views.includes(h) ? h : (document.getElementById(h) && document.getElementById(h).closest("#v-notes") ? "notes" : "notes");
+  views.forEach((x) => { document.getElementById("v-" + x).classList.toggle("on", x === v); });
+  document.querySelectorAll(".tabs a").forEach((a) => a.toggleAttribute("aria-current", a.dataset.v === v) || a.removeAttribute("aria-current"));
+  document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (views.includes(h)) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ---------- flashcards ---------- */
+let known = store.get("mae471-known", {});
+let deck = [], idx = 0, flipped = false, chap = "all";
+function buildDeck(sh) {
+  deck = CARDS.map((c, i) => ({ c, i })).filter((x) => (chap === "all" || String(x.c[0]) === chap) && !known[x.i]);
+  if (sh) deck = shuffle(deck);
+  idx = 0; flipped = false; drawCard();
+}
+function drawCard() {
+  const el = $("#fc");
+  const total = CARDS.filter((c) => chap === "all" || String(c[0]) === chap).length;
+  $("#fcProg").textContent = `${total - deck.length} of ${total} known · ${deck.length ? idx + 1 : 0} / ${deck.length} in deck`;
+  if (!deck.length) { el.className = "fc"; el.innerHTML = `<div class="q">All cards in this set are marked known.</div><div class="small">Press Reset progress to study them again.</div>`; return; }
+  const [ch, q, a] = deck[idx].c;
+  el.className = "fc" + (flipped ? " back" : "");
+  el.innerHTML = `<span class="tag">${esc(CH[ch])}</span><span class="side">${flipped ? "Answer" : "Question"}</span>` + (flipped ? `<div class="small">${esc(q)}</div><div class="a">${esc(a)}</div>` : `<div class="q">${esc(q)}</div><div class="small">Click or press Space to flip</div>`);
+}
+const flip = () => { flipped = !flipped; drawCard(); };
+const step = (n) => { if (!deck.length) return; idx = (idx + n + deck.length) % deck.length; flipped = false; drawCard(); };
+$("#fc").addEventListener("click", flip);
+$("#fcNext").addEventListener("click", () => step(1));
+$("#fcPrev").addEventListener("click", () => step(-1));
+$("#fcAgain").addEventListener("click", () => { if (!deck.length) return; const x = deck.splice(idx, 1)[0]; deck.push(x); if (idx >= deck.length) idx = 0; flipped = false; drawCard(); });
+$("#fcGot").addEventListener("click", () => { if (!deck.length) return; known[deck[idx].i] = 1; store.set("mae471-known", known); deck.splice(idx, 1); if (idx >= deck.length) idx = 0; flipped = false; drawCard(); });
+$("#fcShuffle").addEventListener("click", () => buildDeck(true));
+$("#fcReset").addEventListener("click", () => { known = {}; store.set("mae471-known", known); buildDeck(false); });
+filterBar($("#cardFilters"), (k) => { chap = k; buildDeck(false); });
+document.addEventListener("keydown", (e) => {
+  if (!$("#v-cards").classList.contains("on") || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === " " || e.key === "Enter") { if (e.target.tagName === "BUTTON" && e.target.id !== "fc") return; e.preventDefault(); flip(); }
+  else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1);
+});
+buildDeck(false);
+
+/* ---------- quiz ---------- */
+const qChap = filterBar($("#quizFilters"), () => {});
+let qs = [], qi = 0, right = 0, missed = [], answered = false;
+function startQuiz() {
+  const c = qChap();
+  const pool = QUIZ.filter((q) => c === "all" || String(q[0]) === c);
+  qs = shuffle(pool).slice(0, +$("#qLen").value).map((q) => { const order = shuffle(q[2].map((t, i) => i)); return { ch: q[0], text: q[1], opts: order.map((i) => q[2][i]), ans: order.indexOf(q[3]), why: q[4] }; });
+  qi = 0; right = 0; missed = []; drawQ();
+}
+function drawQ() {
+  const box = $("#qbox");
+  if (qi >= qs.length) {
+    const pct = Math.round((100 * right) / qs.length);
+    box.innerHTML = `<div class="score">${right} / ${qs.length}</div><p>${pct}% correct.${pct >= 80 ? " Solid — keep it there." : " Review the missed ones below, then try again."}</p>` +
+      (missed.length ? `<h3 style="font-size:18px">Missed</h3><ol class="miss">${missed.map((m) => `<li><b>${esc(m.text)}</b><br>${esc(m.opts[m.ans])} — <span class="small">${esc(m.why)}</span></li>`).join("")}</ol>` : "") +
+      `<div class="bar" style="margin-top:16px"><button class="btn" id="qAgain">New quiz</button></div>`;
+    $("#qAgain").addEventListener("click", startQuiz);
+    return;
+  }
+  const q = qs[qi]; answered = false;
+  box.innerHTML = `<div class="qhead"><span>${esc(CH[q.ch])}</span><span>Question ${qi + 1} of ${qs.length} · ${right} right</span></div><p class="qtext">${esc(q.text)}</p><div class="opts">${q.opts.map((o, i) => `<button class="opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${esc(o)}</button>`).join("")}</div><div id="qwhy"></div>`;
+  box.querySelector(".opts").addEventListener("click", (e) => {
+    const b = e.target.closest(".opt"); if (!b || answered) return; answered = true;
+    const i = +b.dataset.i, ok = i === q.ans; if (ok) right++; else missed.push(q);
+    box.querySelectorAll(".opt").forEach((x, j) => { if (j === q.ans) x.classList.add("right"); else if (j === i) x.classList.add("wrong"); });
+    $("#qwhy").innerHTML = `<div class="why"><b>${ok ? "Correct." : "Not quite."}</b> ${esc(q.why)}</div><div class="bar" style="margin-top:14px"><button class="btn" id="qNext">${qi + 1 < qs.length ? "Next question →" : "See score"}</button></div>`;
+    $("#qNext").addEventListener("click", () => { qi++; drawQ(); });
+    $("#qNext").focus();
+  });
+}
+$("#qStart").addEventListener("click", startQuiz);
+
+/* ---------- name the part ---------- */
+let pOrder = shuffle(PARTS.map((p, i) => i)), pi = 0, pRight = 0, pDone = 0;
+function drawPart() {
+  const p = PARTS[pOrder[pi % pOrder.length]];
+  $("#pfig").innerHTML = p.draw();
+  $("#pnum").textContent = `Part ${(pi % PARTS.length) + 1} of ${PARTS.length}`;
+  $("#pscore").textContent = `${pRight} / ${pDone} right`;
+  const wrong = shuffle(PARTS.filter((x) => x !== p)).slice(0, 3).map((x) => x.a);
+  const opts = shuffle([p.a, ...wrong]);
+  $("#popts").innerHTML = opts.map((o) => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("");
+  $("#pwhy").innerHTML = "";
+  let done = false;
+  $("#popts").onclick = (e) => {
+    const b = e.target.closest(".opt"); if (!b || done) return; done = true; pDone++;
+    const ok = b.dataset.o === p.a; if (ok) pRight++;
+    $("#popts").querySelectorAll(".opt").forEach((x) => { if (x.dataset.o === p.a) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+    $("#pwhy").innerHTML = `<div class="why"><b>${esc(p.a)}.</b> ${esc(p.d)}</div>`;
+    $("#pscore").textContent = `${pRight} / ${pDone} right`;
+  };
+}
+$("#pnext").addEventListener("click", () => { pi++; if (pi % PARTS.length === 0) pOrder = shuffle(pOrder); drawPart(); });
+drawPart();
+
+/* ---------- calculators ---------- */
+const num = (id) => parseFloat($(id).value);
+const f = (x, d = 1) => (isFinite(x) ? x.toFixed(d) : "—");
+function calcShaft() {
+  const T = num("#cT"), tau = num("#cTau");
+  const d = Math.cbrt((16 * T) / (Math.PI * tau * 1e6)) * 1000;
+  $("#cD").textContent = `${f(d)} mm`;
+  $("#cDn").textContent = `Round up to the next standard size. Check: τ = 16T/(πd³) = ${f((16 * T) / (Math.PI * Math.pow(d / 1000, 3)) / 1e6)} MPa`;
+}
+function calcSteps() {
+  const d = num("#sD1");
+  $("#sOut").innerHTML = `<table><tr><td>Seal step D (1.15–1.5·d)</td><td class="n">${f(1.15 * d)} – ${f(1.5 * d)} mm</td></tr><tr><td>Next step (min +5 mm)</td><td class="n">≥ ${f(d + 5, 0)} mm</td></tr><tr><td>Collar step (~+10 mm)</td><td class="n">≈ ${f(d + 10, 0)} mm</td></tr></table><p class="small" style="margin:8px 0 0">Then choose standard seal, bearing-bore and gear-bore sizes inside these ranges.</p>`;
+}
+function calcPulley() {
+  const d = num("#pd"), h = num("#hd");
+  $("#pOut").innerHTML = `<table><tr><td>Hub length L (1.2–2.0·d)</td><td class="n">${f(1.2 * d)} – ${f(2 * d)} mm</td></tr><tr><td>Hub diameter D (2.0–2.2·d)</td><td class="n">${f(2 * d)} – ${f(2.2 * d)} mm</td></tr><tr><td>Hole to corner a<sub>min</sub> = 1.5·d<sub>h</sub></td><td class="n">${f(1.5 * h)} mm</td></tr><tr><td>Hole spacing m = 3–6·d<sub>h</sub></td><td class="n">${f(3 * h)} – ${f(6 * h)} mm</td></tr><tr><td>Thread length t<sub>min</sub> = 1.25·d<sub>h</sub></td><td class="n">${f(1.25 * h)} mm</td></tr></table>`;
+}
+function calcBlock() {
+  const F = num("#bF"), n = Math.max(1, Math.round(num("#bN"))), h = num("#bH");
+  $("#bOut").innerHTML = `<div class="big">${f(F / n, 1)} N</div><div class="small">Pull F₁ = F₂/n. The rope moves ${f(n * h, 0)} cm to lift ${f(h, 0)} cm, so the work is the same.</div>`;
+}
+const EV = { crit: [["Functionality", 20, 4, 3, 4], ["Safety", 15, 4, 3, 3], ["Ergonomics", 15, 4, 3, 2], ["Working principles", 10, 4, 4, 4], ["Efficiency", 10, 2, 3, 3], ["Manufacturing", 10, 1, 3, 3], ["Cost", 10, 1, 3, 3], ["Service life", 5, 3, 4, 1], ["Maintenance", 5, 3, 3, 2]] };
+function drawEval() {
+  const t = $("#evalT");
+  t.innerHTML = `<tr><th>Criterion</th><th>Weight %</th><th>C1</th><th>C2</th><th>C3</th></tr>` +
+    EV.crit.map((r, i) => `<tr><td>${esc(r[0])}</td>${[1, 2, 3, 4].map((j) => `<td><input aria-label="${esc(r[0])} ${j === 1 ? "weight" : "C" + (j - 1)}" data-r="${i}" data-c="${j}" type="number" min="0" ${j > 1 ? 'max="4"' : ""} step="any" value="${r[j]}" style="width:72px;text-align:right;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px"></td>`).join("")}</tr>`).join("") +
+    `<tr><th>Overall</th><th class="n" id="evW"></th><th class="n" id="ev1"></th><th class="n" id="ev2"></th><th class="n" id="ev3"></th></tr>`;
+  sumEval();
+}
+function sumEval() {
+  const W = EV.crit.reduce((s, r) => s + r[1], 0);
+  $("#evW").textContent = `${f(W, 0)}%`;
+  const s = [2, 3, 4].map((j) => EV.crit.reduce((a, r) => a + (r[1] / 100) * r[j], 0));
+  const best = Math.max(...s);
+  s.forEach((v, k) => { $("#ev" + (k + 1)).innerHTML = (v === best ? "<b>" : "") + f(v, 2) + (v === best ? "</b>" : ""); });
+  if (Math.abs(W - 100) > 0.01) $("#evW").innerHTML = `<span style="color:var(--bad)">${f(W, 0)}% (should be 100)</span>`;
+}
+$("#evalT").addEventListener("input", (e) => { const x = e.target; if (!x.dataset.r) return; EV.crit[+x.dataset.r][+x.dataset.c] = parseFloat(x.value) || 0; sumEval(); });
+["#cT", "#cTau"].forEach((s) => $(s).addEventListener("input", calcShaft));
+$("#sD1").addEventListener("input", calcSteps);
+["#pd", "#hd"].forEach((s) => $(s).addEventListener("input", calcPulley));
+["#bF", "#bN", "#bH"].forEach((s) => $(s).addEventListener("input", calcBlock));
+calcShaft(); calcSteps(); calcPulley(); calcBlock(); drawEval();
+}
+</script>
+</body>
+</html>
